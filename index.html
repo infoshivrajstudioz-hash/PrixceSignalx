@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>PRIXCE SIGNALX — Portal &amp; Scenario Studio</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <style>
     :root{
@@ -174,9 +174,9 @@
     .rail-track::after{content:"";position:absolute;left:0;right:0;top:-5px;height:2px;background:var(--line)}
     .train-consist{position:absolute;bottom:14px;left:-680px;display:flex;align-items:flex-end;gap:6px;animation:trainPass 16s linear infinite;will-change:transform}
     @keyframes trainPass{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 760px))}}
-    .loco{width:96px;height:40px;border-radius:10px 16px 6px 6px;background:linear-gradient(135deg,#b9ff48,#8fcb32);border:2px solid #2b2b3a;position:relative;display:flex;align-items:center;justify-content:center;color:#2b2b3a;font-family:'Fredoka',sans-serif;font-weight:700;font-size:11px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+    .loco{width:96px;height:40px;border-radius:10px 16px 6px 6px;background:linear-gradient(135deg,#b9ff48,#8fcb32);border:2px solid #2b2b3a;position:relative;display:flex;align-items:center;justify-content:center;color:#2b2b3a;font-family:Inter,sans-serif;font-weight:700;font-size:11px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
     .loco::after{content:"";position:absolute;right:-6px;top:14px;width:8px;height:8px;border-radius:999px;background:#fff7a8;box-shadow:0 0 12px 4px #b9ff48}
-    .wagon{width:78px;height:30px;border-radius:6px;background:#2b2b3a;border:2px solid #44475a;position:relative;display:flex;align-items:center;justify-content:center;color:#b9ff48;font-family:'Fredoka',sans-serif;font-size:10px}
+    .wagon{width:78px;height:30px;border-radius:6px;background:#2b2b3a;border:2px solid #44475a;position:relative;display:flex;align-items:center;justify-content:center;color:#b9ff48;font-family:Inter,sans-serif;font-size:10px}
     .wagon::before{content:"";position:absolute;top:6px;left:6px;right:6px;height:5px;border-radius:3px;background:rgba(234,252,64,.25)}
     .wheel{position:absolute;bottom:-6px;width:12px;height:12px;border-radius:999px;background:#11131b;border:2px solid #b9ff48}
     .wheel.w1{left:12px}.wheel.w2{right:12px}
@@ -233,7 +233,7 @@
     .drag-label.dn{top:88px;color:#ef4444}
     .drag-train{
       position:absolute;transform:translate(-50%,-50%);padding:5px 9px;border-radius:999px;
-      font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;cursor:grab;
+      font-family:Inter,sans-serif;font-size:11px;font-weight:700;cursor:grab;
       white-space:nowrap;z-index:5;box-shadow:0 6px 16px rgba(0,0,0,.22);
       border:2px solid #2b2b3a;touch-action:none;
     }
@@ -255,7 +255,7 @@
       background:rgba(43,43,58,.04);margin-bottom:14px;
     }
     html[data-theme="dark"] .wizard-box{background:rgba(255,255,255,.04)}
-    .wizard-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+    .wizard-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
     .wizard-est{
       margin-top:12px;padding:12px 14px;border-radius:14px;
       border:1px solid rgba(123,144,0,.45);background:rgba(234,252,64,.16);
@@ -292,6 +292,96 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
 #routePointEditor .point-row span{flex:1;overflow-wrap:anywhere}
 #routePointEditor .point-row[draggable=true]{cursor:grab}
 </style>
+<style>
+:root{--bg:#f2f5f9;--surface:#fff;--text:#0f1b2d;--muted:#5d6b82;--line:#d9e1ec;--accent:#b9ff48;--accent-dark:#2f6b00;--input:#fff;--north:#3b82f6;--south:#f59e0b;--shadow:0 10px 30px rgba(15,27,45,.07)}
+html[data-theme="dark"]{--bg:#0a1120;--surface:#111b2f;--text:#e8eefc;--muted:#8fa0c0;--line:#1f2e4a;--input:#0d1628;--accent:#b9ff48;--accent-dark:#b9ff48;--shadow:0 10px 30px rgba(0,0,0,.35)}
+body,html[data-theme="dark"] body{background:radial-gradient(ellipse at 10% 0,rgba(59,130,246,.12),transparent 45%),radial-gradient(ellipse at 90% 100%,rgba(245,158,11,.08),transparent 45%),var(--bg)}
+*{animation-timing-function:ease!important}
+.topbar,html[data-theme="dark"] .topbar{background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px)}
+.focus-card,.focus-card.is-center{transition:opacity .35s,transform .35s,filter .35s!important}
+.poster-note,.scrubber-box,.track-sketch,.drag-track-wrap,.studio-toolbar,.wizard-box,.meta-box{background:color-mix(in srgb,var(--surface) 70%,var(--bg))!important}
+.stn-chip.n,.stn-node.n{border-left:3px solid var(--north)}.stn-chip.s,.stn-node.s{border-left:3px solid var(--south)}
+.wizard-est{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.rail-sim{margin:0 0 12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.rs-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.rs-stage{position:relative;height:170px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#0b1d3a 0,#1c3d66 55%,#2a4a35 55%,#1d2f22 100%)}
+.rs-track{position:absolute;left:0;right:0;bottom:22px;height:10px;border-top:3px solid #9aa7b8;border-bottom:3px solid #9aa7b8;background:repeating-linear-gradient(90deg,#5b4636 0 8px,transparent 8px 26px);background-size:26px 100%}
+.rs-stage.moving .rs-track{animation:sleep .35s linear infinite!important}
+@keyframes sleep{to{background-position:-26px 0}}
+.rs-train{position:absolute;bottom:30px;display:flex;gap:3px;transform:translateX(-100%);transition:left .12s linear}
+.rs-train b{display:block;height:30px;border-radius:5px;font:700 9px Inter,sans-serif;display:grid;place-items:center;border:2px solid #0a1120;position:relative}
+.loco2{width:64px;background:linear-gradient(135deg,#b9ff48,#7fd11f);color:#0a1120;border-radius:5px 12px 4px 4px!important}
+.coach{width:54px;background:#3b82f6;color:#fff}
+.rs-train b::after{content:"";position:absolute;bottom:-7px;left:8px;right:8px;height:7px;background:radial-gradient(circle,#0a1120 3px,transparent 4px) 0 0/16px 7px repeat-x}
+.rs-stage.moving .rs-train b::after{animation:wh .4s linear infinite!important}
+@keyframes wh{to{background-position:16px 0}}
+.rs-sigs,.rs-stns{position:absolute;inset:0;pointer-events:none}
+.rs-sig{position:absolute;bottom:34px;width:14px;padding:3px;border-radius:5px;background:#05080f;display:flex;flex-direction:column;gap:3px;transform:translateX(-50%);margin-bottom:12px}
+.rs-sig::after{content:"";position:absolute;left:6px;top:100%;width:2px;height:14px;background:#6b7788}
+.rs-sig i{width:8px;height:8px;border-radius:50%;background:#2a3140;display:block}
+.rs-sig[data-a=R] i:nth-child(1){background:#ef4444;box-shadow:0 0 10px #ef4444}
+.rs-sig[data-a=Y] i:nth-child(2),.rs-sig[data-a=YY] i:nth-child(2){background:#eab308;box-shadow:0 0 10px #eab308}
+.rs-sig[data-a=YY] i:nth-child(3){background:#eab308;box-shadow:0 0 10px #eab308}
+.rs-sig[data-a=G] i:nth-child(3){background:#22c55e;box-shadow:0 0 10px #22c55e}
+.rs-stn{position:absolute;top:10px;transform:translateX(-50%);font:600 10px Inter,sans-serif;color:#dbe7ff;white-space:nowrap;padding:2px 6px;border-radius:6px;background:rgba(10,17,32,.55);border-bottom:2px solid var(--south)}
+.rs-stn.n{border-bottom-color:var(--north)}
+#studioMap.map-off{background:var(--bg)!important;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)!important;background-size:40px 40px}
+#studioMap.map-off img.leaflet-marker-icon,#studioMap.map-off .leaflet-marker-shadow,#studioMap.map-off .leaflet-control-attribution{display:none}
+.m-sig{position:relative!important;bottom:auto!important;margin:0!important;transform:none!important}.m-sig::after{height:0!important}
+.m-stn{font-size:13px;line-height:10px;text-align:center;white-space:nowrap}.m-stn.maj{font-size:18px}.m-stn em{display:block;font:600 9px Inter,sans-serif;font-style:normal;color:var(--text);background:color-mix(in srgb,var(--surface) 80%,transparent);padding:0 3px;border-radius:4px;margin-top:2px}
+.train-consist,.rs-train{flex-direction:row-reverse}
+.loco{width:112px;background:linear-gradient(180deg,#f3f5f7 0 55%,#d32f2f 55% 68%,#cfd4da 68%)!important;border-color:#2b2f3a!important;color:#c1272d!important;border-radius:6px 16px 6px 6px}
+.loco::before{content:"";position:absolute;top:-10px;left:22px;width:20px;height:8px;border:2px solid #e0a800;border-bottom:0}
+.wagon{width:88px!important;background:linear-gradient(180deg,#d62a1f 0 28%,#f8e8b4 28% 64%,#d62a1f 64%)!important;border-color:#7a1510!important;color:#4a1a10!important}
+.wagon::before{display:none}.wagon.eog{background:linear-gradient(180deg,#efe9dc 0 55%,#1b2a5c 55%)!important;border-color:#1b2a5c!important;color:#1b2a5c!important}
+.wheel{border-color:#cfd4da}
+.loco2{background:linear-gradient(180deg,#f3f5f7 0 55%,#d32f2f 55% 68%,#cfd4da 68%);color:#c1272d}
+.coach{background:linear-gradient(180deg,#d62a1f 0 28%,#f8e8b4 28% 64%,#d62a1f 64%);color:#4a1a10;border-color:#7a1510!important}
+.coach.eog{background:linear-gradient(180deg,#efe9dc 0 55%,#1b2a5c 55%);color:#1b2a5c;border-color:#1b2a5c!important}
+#studioMap.map-locked .leaflet-marker-icon{pointer-events:none}#studioMap.map-locked{cursor:default}
+.hero-banner{padding:12px 18px!important;margin-bottom:14px!important;border-radius:12px!important;box-shadow:none!important;gap:10px!important}
+.hero-banner h1{font-size:20px!important;margin:0!important;letter-spacing:0}
+.hero-banner .sub{font-size:12px!important;margin:2px 0 0!important}
+.hero-banner .eyebrow{margin-bottom:2px!important;font-size:10px!important}
+.creator-bar{margin-bottom:12px!important}
+/* ===== Modern indigo-cyan theme ===== */
+:root{--bg:#f5f6fb;--surface:#ffffff;--text:#12142a;--muted:#62668a;--line:#e3e5f2;--accent:#6366f1;--accent2:#06b6d4;--accent-dark:#4338ca;--input:#fff;--shadow:0 12px 40px rgba(79,70,229,.08);--grad:linear-gradient(135deg,#6366f1,#06b6d4)}
+html[data-theme="dark"]{--bg:#07080f;--surface:#0f1120;--text:#eceefb;--muted:#8a8fb3;--line:#1d2038;--input:#0b0c19;--accent:#818cf8;--accent-dark:#a5b4fc;--shadow:0 12px 40px rgba(0,0,0,.5)}
+body,html[data-theme="dark"] body{background:radial-gradient(ellipse at 0 0,rgba(99,102,241,.18),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(6,182,212,.12),transparent 45%),var(--bg)}
+.badge{background:var(--grad)!important;color:#fff!important;border:0!important;border-radius:12px;font-weight:800}
+.brand em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn,.nav-btn,.theme-icon-btn{border-radius:10px;transition:background-color .2s,border-color .2s,color .2s!important}
+.nav-btn{border-radius:999px;border-color:transparent;background:transparent;color:var(--muted)}
+.btn:hover,.nav-btn:hover{border-color:var(--accent)}
+.btn.primary,.nav-btn.active,.role-tab.active,.filter-btn.active,.stn-chip.sel{background:var(--grad)!important;color:#fff!important;border-color:transparent!important;box-shadow:none}
+.pill,.badge-dir{background:color-mix(in srgb,var(--accent) 16%,transparent)!important;color:var(--accent-dark)!important;font-weight:700}
+.card,.panel,.store-card,.hero-banner,.creator-panel,.focus-card,.rail-sim{border-radius:18px!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--surface) 86%,transparent)!important;backdrop-filter:blur(14px)!important;box-shadow:var(--shadow)!important}
+.store-card{position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.store-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+.store-card:hover{border-color:var(--accent)!important;transform:translateY(-2px)}
+.hero-banner{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),color-mix(in srgb,var(--accent2) 10%,var(--surface)))!important}
+.hero-banner h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.eyebrow{color:var(--accent-dark);letter-spacing:.14em}
+.focus-card.is-center{border-color:var(--accent)!important}
+.scrubber-row input[type=range]{accent-color:var(--accent)}
+.toast{background:var(--surface);color:var(--text);border:1px solid var(--accent)}
+.wizard-est{background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+/* ===== Header fix ===== */
+.topbar,html[data-theme="dark"] .topbar{height:auto!important;min-height:64px;padding-top:10px;padding-bottom:10px;z-index:1200;background:color-mix(in srgb,var(--bg) 82%,transparent)!important;backdrop-filter:blur(16px)!important;border-bottom:1px solid var(--line)}
+.brand{white-space:nowrap;flex-shrink:0}
+.nav-right{flex:1;justify-content:flex-end;flex-wrap:nowrap!important;min-width:0}
+.nav-links{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-btn{white-space:nowrap;flex-shrink:0}
+.theme-icon-btn{flex-shrink:0}
+@media(max-width:760px){.topbar{flex-wrap:wrap;gap:8px}.nav-right{flex:1 1 100%}.nav-links{flex:1}}
+.dr-sig{position:absolute;transform:translateX(-50%);margin:0!important;width:12px;height:12px;z-index:4}
+.drag-train{height:12px!important;padding:0!important;border-radius:3px!important;border-width:1px!important;font-size:0!important;box-shadow:none!important;min-width:20px}
+.drag-train .dt-lbl{position:absolute;left:50%;bottom:15px;transform:translateX(-50%);font:700 9px Inter,sans-serif;white-space:nowrap;color:var(--text);background:color-mix(in srgb,var(--surface) 85%,transparent);padding:0 4px;border-radius:4px;pointer-events:none}
+.drag-train.dn .dt-lbl{bottom:auto;top:15px}
+.tr-pin{font-size:20px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -312,11 +402,13 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
     <section class="view active" id="view-login">
       <div class="login-wrap">
         <div class="card">
-          <div class="eyebrow">SIGN IN REQUIRED</div>
+          <div class="eyebrow">SIGN IN OPTIONAL</div>
           <h1>PRIXCE SIGNALX</h1>
-          <p class="sub">Sign in with Google to open Home, Routes Store, Full Scenario Studio &amp; Creator Store.</p>
+          <p class="sub">Sign in with Google ya Guest ke taur par continue karein: Home, Routes Store, Full Scenario Studio &amp; Creator Store.</p>
 
           <button class="btn primary full-btn" type="button" id="googleLoginBtn">Sign in with Google ↗</button>
+          <button class="btn full-btn" type="button" id="guestBtn">Continue as Guest →</button>
+          <p class="hint">Guest mode mein saare basic features chalte hain; data aapke browser (localStorage) mein save hota hai.</p>
           <p class="hint">Apne Google account se login karein. Naam Google se automatically aa jayega.</p>
 
           <div class="status" id="statusMsg"></div>
@@ -331,11 +423,10 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
         <div id="playerHomeBlock">
           <div class="hero-banner">
             <div>
-              <div class="eyebrow">PLAYER HOME • STORE SPOTLIGHT</div>
-              <h1 id="playerTitle">Welcome to PRIXCE SIGNALX</h1>
-              <p class="sub" style="margin:0">Routes tab mein NR/ECR center-focus carousel aur scenarios explore karein.</p>
+                            <h1 id="playerTitle">Welcome to PRIXCE SIGNALX</h1>
+              
             </div>
-            <button class="btn primary" type="button" data-page="routes">Explore Routes ↗</button>
+            <button class="btn primary" type="button" data-page="routes">Routes ↗</button>
           </div>
 
           <div class="grid-3" style="margin-bottom:28px">
@@ -362,11 +453,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
 
         <div id="creatorHomeBlock" hidden>
           <div class="hero-banner">
-            <div>
-              <div class="eyebrow">CREATOR WORKSPACE • DEFAULT FOCUS</div>
-              <h1>Scenario Studio &amp; Creator Store</h1>
-              <p class="sub" style="margin:0">UP/DN crossings, overtakes, backward 10-min lookup, station/loop editor, aur JSON paste/export sab active hain.</p>
-            </div>
+            <h1>Scenario Studio</h1>
             <span class="pill" id="creatorOwnedCount">0 CREATOR PACKS</span>
           </div>
 
@@ -379,30 +466,22 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
 
           <div class="creator-panel" id="creator-tab-studio">
             <div class="wizard-box" id="guidedWizard">
-              <div class="eyebrow">STEP-BY-STEP SCENARIO BUILDER (ZONE → STATIONS → TIME → EXPECTED DURATION)</div>
+              <div class="eyebrow">STEP-BY-STEP SCENARIO BUILDER (STATION → STATION → TIME → DURATION)</div>
               <div class="wizard-steps">
                 <div>
-                  <label for="wizZone">1. Zone Chuno</label>
-                  <select id="wizZone">
-                    <option value="NR">NR (Northern Railway)</option>
-                    <option value="ECR">ECR (East Central Railway)</option>
-                    <option value="NFR">NFR (Northeast Frontier Railway)</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="wizStart">2. Start Station</label>
+                  <label for="wizStart">1. Start Station</label>
                   <input id="wizStartSearch" type="text" placeholder="🔍 Search station..." autocomplete="off" style="margin-bottom:6px">
                   <select id="wizStart"></select>
                   <input id="wizStartCustom" type="text" placeholder="Lat,Lng (e.g. 25.327,82.986)" autocomplete="off" style="display:none;margin-top:6px">
                 </div>
                 <div>
-                  <label for="wizEnd">3. End Station</label>
+                  <label for="wizEnd">2. End Station</label>
                   <input id="wizEndSearch" type="text" placeholder="🔍 Search station..." autocomplete="off" style="margin-bottom:6px">
                   <select id="wizEnd"></select>
                   <input id="wizEndCustom" type="text" placeholder="Lat,Lng (e.g. 25.609,85.123)" autocomplete="off" style="display:none;margin-top:6px">
                 </div>
                 <div>
-                  <label for="wizTime">4. Scenario Time &amp; Speed</label>
+                  <label for="wizTime">3. Scenario Time &amp; Speed</label>
                   <div class="row-2">
                     <input id="wizTime" type="time" value="06:00">
                     <input id="wizSpeed" type="number" min="25" max="160" value="80" title="Avg Speed km/h">
@@ -411,7 +490,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
               </div>
               <div class="station-picker-list" id="wizStationList"></div>
               <div class="wizard-est">
-                <span id="wizSummaryText">Zone select karein aur start/end station chunein.</span>
+                <span id="wizSummaryText">Start aur end station chunein.</span>
                 <button class="btn primary sm" type="button" id="applyWizardRouteBtn">Apply Route &amp; Time ↗</button>
               </div>
             </div>
@@ -425,6 +504,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
               <span class="pill" id="simClockDisplay" style="margin-left:auto">06:00</span>
             </div>
 
+            <div class="rail-sim" id="railSim"><div class="rs-head"><span class="eyebrow" style="margin:0">LIVE RAILWAY SIMULATOR</span><span class="pill" id="rsInfo">0%</span></div><div class="rs-stage"><div class="rs-stns" id="rsStns"></div><div class="rs-sigs" id="rsSigs"></div><div class="rs-train" id="rsTrain"><b class="loco2">WAP-7</b><b class="coach">LHB</b><b class="coach">LHB</b><b class="coach">LHB</b><b class="coach eog">EOG</b></div><div class="rs-track" id="rsTrack"></div></div></div>
             <div class="start-end-grid">
               <input id="startStationInput" type="text" placeholder="Start Station (e.g. BSB or 25.327,82.986)">
               <input id="endStationInput" type="text" placeholder="End Station (e.g. PNBE or 25.609,85.123)">
@@ -433,6 +513,37 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
 
             <div class="studio-grid">
               <div>
+                <form class="panel" id="trainEditorForm" style="margin-bottom:12px">
+                  <div class="eyebrow">TRAIN &amp; SPAWN CALCULATOR</div>
+                  <div class="row-2">
+                    <input id="tNo" type="text" placeholder="Train No (e.g. 13047)" required>
+                    <input id="tName" type="text" placeholder="Name (e.g. Vibhuti Exp)" required>
+                  </div>
+                  <div class="row-2">
+                    <select id="tType">
+                      <option>Express</option><option>Passenger</option><option>MEMU</option><option>Freight</option>
+                    </select>
+                    <select id="tDir">
+                      <option value="UP">UP (→ Ara/PNBE)</option>
+                      <option value="DN">DN (← BSB/DDU)</option>
+                    </select>
+                  </div>
+                  <div class="row-4">
+                    <input id="tStartKm" type="number" step="0.1" placeholder="Start KM" value="0" required>
+                    <input id="tTargetKm" type="number" step="0.1" placeholder="KM" value="76" required>
+                    <input id="tSpeed" type="number" min="10" max="160" placeholder="km/h" value="90" required>
+                    <input id="tHalt" type="number" min="0" placeholder="Halt m" value="2" required>
+                  </div>
+                  <button class="btn primary full-btn" type="submit">Add / Update Train</button>
+                </form>
+
+                <div class="panel" style="margin-bottom:12px;overflow-x:auto">
+                  <div class="eyebrow">TIMETABLE &amp; CROSSING / OVERTAKE PREVIEW</div>
+                  <table class="data-table">
+                    <thead><tr><th>Train</th><th>Type</th><th>Dir</th><th>KM</th><th>Speed</th><th>Lookback -10m</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody id="timetableRows"></tbody>
+                  </table>
+                </div>
                 <div class="row-2" style="margin-bottom:10px">
                   <select id="corridorSelect">
                     <option value="bsb_ara">BSB – Kashi – DDU – Zamania – Ara</option>
@@ -447,7 +558,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
                   </select>
                 </div>
                 <div class="creator-bar" style="margin:0 0 10px">
-                  <button class="btn primary" type="button" id="focusCorridorBtn">Focus Map</button>
+                  <button class="btn primary" type="button" id="focusCorridorBtn">Focus Map</button><button class="btn" type="button" id="toggleMapBtn">Map: ON</button><button class="btn" type="button" id="fitRouteBtn">⤢ Fit Route</button><button class="btn" type="button" id="lockMapBtn">🔓 Lock: OFF</button><label style="margin:0 0 0 4px">Corridor km</label><input id="corrWidth" type="number" min="1" max="40" value="8" style="width:76px"><button class="btn" type="button" id="addDbStation">+ DB Station</button>
                   <button class="btn" type="button" id="detectConflictsBtn">Check Crossings &amp; Signals</button>
                 </div>
                 <div id="studioMap"></div>
@@ -474,6 +585,14 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
 
                 <div class="drag-track-wrap">
                   <div class="eyebrow" style="margin-bottom:4px">MANUAL TRAIN DRAG (TRAIN KO PAKAD KAR AAGE / PICHE DRAG KARO &amp; CROSSING SET KARO)</div>
+                  <div class="creator-bar" style="margin:6px 0">
+                    <button class="btn sm" type="button" data-dz="out">− Zoom out</button>
+                    <button class="btn sm" type="button" data-dz="in">+ Zoom in</button>
+                    <button class="btn sm primary" type="button" data-dz="fit">⤢ Fit full route</button>
+                    <button class="btn sm" type="button" data-dz="focus">◎ Focus trains</button>
+                    <button class="btn sm" type="button" data-dz="L">◀</button><button class="btn sm" type="button" data-dz="R">▶</button>
+                    <span class="pill" id="dragViewLbl">Full route</span>
+                  </div>
                   <div class="drag-rail" id="dragRail"></div>
                   <div class="crossing-status" id="crossingStatus">Drag any train pill left or right to set exact crossing / overtake KM.</div>
                 </div>
@@ -485,40 +604,9 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
                     <tbody id="signalBlockRows"></tbody>
                   </table>
                 </div>
-
-                <div class="panel" style="margin-top:12px">
-                  <div class="eyebrow">TIMETABLE &amp; CROSSING / OVERTAKE PREVIEW</div>
-                  <table class="data-table">
-                    <thead><tr><th>Train</th><th>Type</th><th>Dir</th><th>KM</th><th>Speed</th><th>Lookback -10m</th><th>Status</th><th>Action</th></tr></thead>
-                    <tbody id="timetableRows"></tbody>
-                  </table>
-                </div>
               </div>
 
               <div style="display:flex;flex-direction:column;gap:12px">
-                <form class="panel" id="trainEditorForm">
-                  <div class="eyebrow">TRAIN &amp; SPAWN CALCULATOR</div>
-                  <div class="row-2">
-                    <input id="tNo" type="text" placeholder="Train No (e.g. 13047)" required>
-                    <input id="tName" type="text" placeholder="Name (e.g. Vibhuti Exp)" required>
-                  </div>
-                  <div class="row-2">
-                    <select id="tType">
-                      <option>Express</option><option>Passenger</option><option>MEMU</option><option>Freight</option>
-                    </select>
-                    <select id="tDir">
-                      <option value="UP">UP (→ Ara/PNBE)</option>
-                      <option value="DN">DN (← BSB/DDU)</option>
-                    </select>
-                  </div>
-                  <div class="row-4">
-                    <input id="tStartKm" type="number" step="0.1" placeholder="Start KM" value="0" required>
-                    <input id="tTargetKm" type="number" step="0.1" placeholder="KM" value="76" required>
-                    <input id="tSpeed" type="number" min="10" max="160" placeholder="km/h" value="90" required>
-                    <input id="tHalt" type="number" min="0" placeholder="Halt m" value="2" required>
-                  </div>
-                  <button class="btn primary full-btn" type="submit">Add / Update Train</button>
-                </form>
 
                 <form class="panel" id="stationEditorForm">
                   <div class="eyebrow">STATION &amp; LOOP EDITOR</div>
@@ -560,18 +648,11 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
       <div class="subpage" id="page-routes">
         <div class="hero-banner">
           <div>
-            <div class="eyebrow" id="routesEyebrow">NR • ECR • FLAGSHIP ROUTES</div>
+            <div class="eyebrow" id="routesEyebrow">RAILWAY ROUTES</div>
             <h1 id="routesHeading">Routes &amp; Scenarios Store</h1>
             <p class="sub" style="margin:0">Center card focus mein rehta hai aur side cards blur — left/right scroll karein.</p>
           </div>
           <span class="pill" id="routesOwnedPill">0 OWNED</span>
-        </div>
-
-        <div class="filter-bar">
-          <button class="filter-btn active" type="button" data-zone="ALL">All Routes</button>
-          <button class="filter-btn" type="button" data-zone="FLAGSHIP">Flagship</button>
-          <button class="filter-btn" type="button" data-zone="NR">NR (Northern)</button>
-          <button class="filter-btn" type="button" data-zone="ECR">ECR (East Central)</button>
         </div>
 
         <div class="carousel-shell">
@@ -687,7 +768,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
 
   <footer class="shared-footer">
     <div class="footer-top">
-      <span class="hint">PRIXCE SIGNALX • NR / ECR Simulator Portal</span>
+      <span class="hint">PRIXCE SIGNALX • Railway Simulator Portal</span>
       <div class="top-actions" id="footerNav" hidden>
         <button class="btn" type="button" data-page="home">Home</button>
         <button class="btn" type="button" data-page="routes">Routes</button>
@@ -701,8 +782,8 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
         <div class="loco">WAP-7<span class="wheel w1"></span><span class="wheel w2"></span></div>
         <div class="wagon">LHB-1<span class="wheel w1"></span><span class="wheel w2"></span></div>
         <div class="wagon">LHB-2<span class="wheel w1"></span><span class="wheel w2"></span></div>
-        <div class="wagon">BTPN<span class="wheel w1"></span><span class="wheel w2"></span></div>
-        <div class="wagon">BOXN<span class="wheel w1"></span><span class="wheel w2"></span></div>
+        <div class="wagon">LHB-3<span class="wheel w1"></span><span class="wheel w2"></span></div>
+        <div class="wagon eog">EOG<span class="wheel w1"></span><span class="wheel w2"></span></div>
       </div>
       <div class="rail-track"></div>
     </div>
@@ -772,7 +853,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
     ];
 
     let activeZone = 'ALL';
-    let studioMap = null, studioLine = null;
+    let studioMap = null, studioLine = null, studioTiles = null;
     const loadJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
     const saveJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
@@ -788,10 +869,11 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
       if (!window.L || !$('studioMap')) return;
       if (!studioMap) {
         studioMap = L.map('studioMap').setView([25.35, 83.45], 8);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(studioMap);
+        studioTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(studioMap);
+        if (localStorage.getItem('signalx_map_on') === '0') { studioTiles.remove(); $('studioMap').classList.add('map-off'); }
         studioLine = L.polyline(CORRIDORS.bsb_ara, { color: '#b9ff48', weight: 5 }).addTo(studioMap);
       }
-      setTimeout(() => studioMap.invalidateSize(), 120);
+      setTimeout(() => { studioMap.invalidateSize(); if (window.renderRail) renderRail(); if (window.applyMapLock) applyMapLock(); }, 150);
     };
 
     const ASPECTS = ['G', 'YY', 'Y', 'R'];
@@ -825,7 +907,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
       const s = raw.trim();
       const coordMatch = s.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
       if (coordMatch) return [Number(coordMatch[1]), Number(coordMatch[2])];
-      const zoneHit = (ZONE_STATIONS[$('wizZone')?.value || 'NR'] || []).find(st => st[0].toUpperCase() === s.toUpperCase() || st[1].toUpperCase() === s.toUpperCase());
+      const zoneHit = (ZONE_STATIONS['ALL'] || []).find(st => st[0].toUpperCase() === s.toUpperCase() || st[1].toUpperCase() === s.toUpperCase());
       if (zoneHit) return [zoneHit[2], zoneHit[3]];
       const hit = INTERNAL_STATION_COORDS[s.toUpperCase()];
       return hit ? [hit[0], hit[1]] : null;
@@ -853,13 +935,18 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
     };
 
 
+    let dragView = { a: 0, b: null, lo: 0, hi: 20, max: 20 };
     const renderDragTrack = (stations, trains, blockKm, maxKm) => {
       const rail = $('dragRail');
       if (!rail) return;
       const safeMax = Math.max(20, maxKm);
+      const lo = Math.max(0, dragView.a), hi = Math.max(lo + 5, dragView.b == null ? safeMax : dragView.b);
+      dragView.lo = lo; dragView.hi = hi; dragView.max = safeMax;
+      if ($('dragViewLbl')) $('dragViewLbl').textContent = dragView.b == null && lo === 0 ? 'Full route' : lo.toFixed(0) + ' – ' + hi.toFixed(0) + ' km';
 
       const ticks = stations.map(s => {
-        const pct = Math.max(2, Math.min(96, ((Number(s.km) || 0) / safeMax) * 100));
+        const kmv = Number(s.km) || 0; if (kmv < lo || kmv > hi) return '';
+        const pct = 3 + ((kmv - lo) / (hi - lo)) * 94;
         return `<div class="drag-stn-tick" style="left:${pct}%"><span>${s.name}</span></div>`;
       }).join('');
 
@@ -867,7 +954,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
       const pills = trains.map((t, idx) => {
         const curKm = trainKmAtOffset(t, simOffsetMin);
         const clamped = Math.max(0, Math.min(safeMax, curKm));
-        const pct = 3 + (clamped / safeMax) * 94;
+        const pct = 3 + ((Math.max(lo, Math.min(hi, curKm)) - lo) / (hi - lo)) * 94;
         const isHit = trains.some((o, j) => {
           if (j === idx) return false;
           const oKm = trainKmAtOffset(o, simOffsetMin);
@@ -878,11 +965,33 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
           return near && o.dir !== t.dir;
         });
         const cls = `drag-train ${t.dir === 'UP' ? 'up' : 'dn'}${isHit ? ' crossing-hit' : ''}`;
-        return `<div class="${cls}" data-drag-train="${t.no}" style="left:${pct}%" title="Drag ${t.no} (${curKm.toFixed(1)} km)">${t.no} • ${curKm.toFixed(1)}km</div>`;
+        return `<div class="${cls}" data-drag-train="${t.no}" style="left:${pct}%;width:max(20px,${(94 * Math.min(0.6, blockKm * 0.8) / (hi - lo)).toFixed(2)}%)" title="Drag ${t.no} (${curKm.toFixed(1)} km)"><span class="dt-lbl">${t.no} • ${curKm.toFixed(1)}km</span></div>`;
       }).join('');
 
       rail.innerHTML = `<span class="drag-label up">UP LINE → (DRAG)</span><span class="drag-label dn">← DN LINE (DRAG)</span>${ticks}${pills}`;
 
+      const bl = window.lastBlocks || [];
+      const vis = bl.filter(b => b.start >= lo && b.start <= hi), step = Math.max(1, Math.ceil(vis.length / 20));
+      let sh = '';
+      // per-line aspect: UP signals follow only UP trains, DN signals only DN trains (DN moves toward lower km)
+      const asp = (dir, b) => {
+        const ov = manualAspects[b.id + '|' + dir]; if (ov) return ov;
+        const pos = trains.filter(x => x.dir === dir).map(x => trainKmAtOffset(x, simOffsetMin));
+        const has = (u, v) => pos.some(k => k >= u && k < v);
+        if (has(b.start, b.end)) return 'R';
+        const rg = n => dir === 'UP' ? [b.end + blockKm * n, b.end + blockKm * (n + 1)] : [b.start - blockKm * (n + 1), b.start - blockKm * n];
+        if (has(...rg(0))) return 'Y';
+        if (has(...rg(1))) return 'YY';
+        return 'G';
+      };
+      const px = km => 3 + ((km - lo) / (hi - lo)) * 94;
+      vis.forEach((b, i) => {
+        if (i % step) return;
+        const au = asp('UP', b), ad = asp('DN', b);
+        sh += `<span class="dr-sig sig-dot sig-${au}" style="left:${px(b.start)}%;top:22px" data-sig-id="${b.id}" data-sig-dir="UP" title="${b.id} UP · ${au} (click to change)"></span>`;
+        if (b.end <= hi) sh += `<span class="dr-sig sig-dot sig-${ad}" style="left:${px(b.end)}%;top:62px" data-sig-id="${b.id}" data-sig-dir="DN" title="${b.id} DN · ${ad} (click to change)"></span>`;
+      });
+      rail.insertAdjacentHTML('beforeend', sh);
       const stEl = $('crossingStatus');
       if (stEl) {
         stEl.textContent = crossingPairs.length
@@ -902,16 +1011,16 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
       const stations = loadJson(STATIONS_KEY, DEFAULT_STATIONS);
       const trains = loadJson(TRAINS_KEY, DEFAULT_TRAINS);
       const maxKm = Math.max(20, ...stations.map(s => Number(s.km) || 0), ...trains.map(t => Number(t.km) || 0));
-      activeDrag = { no: pill.dataset.dragTrain, rect, maxKm, pill };
+      activeDrag = { no: pill.dataset.dragTrain, rect, maxKm, pill, lo: dragView.lo, hi: dragView.hi };
       try { pill.setPointerCapture(e.pointerId); } catch {}
       e.preventDefault();
     });
 
     document.addEventListener('pointermove', e => {
       if (!activeDrag) return;
-      const { no, rect, maxKm } = activeDrag;
+      const { no, rect, maxKm, lo, hi } = activeDrag;
       const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      const newCurKm = Math.max(0, Math.min(maxKm, relX * maxKm));
+      const newCurKm = Math.max(0, Math.min(maxKm, lo + Math.max(0, Math.min(1, (relX * 100 - 3) / 94)) * (hi - lo)));
       const trains = loadJson(TRAINS_KEY, DEFAULT_TRAINS);
       const t = trains.find(x => x.no === no);
       if (!t) return;
@@ -965,7 +1074,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
         const blk = blocks[Math.min(blocks.length - 1, Math.floor((Number(s.km) || 0) / blockKm))];
         const sigId = blk ? blk.id : 'SEC-' + (i + 1);
         const asp = blk ? blk.aspect : 'G';
-        return `<span class="stn-node ${s.loop === 'Loop' ? 'loop' : ''}">
+        return `<span class="stn-node ${s.loop === 'Loop' ? 'loop' : ''} ${s.lat>=26.5?'n':'s'}">
           <span class="sig-dot sig-${asp}" data-sig-id="${sigId}" title="Click to toggle ${sigId} (${asp})"></span>
           ${s.name} (${s.km}km${s.loop === 'Loop' ? ' · Loop' : ''})
         </span>`;
@@ -1005,6 +1114,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
         $('simClockLabel').textContent = `Offset: ${simOffsetMin >= 0 ? '+' : ''}${simOffsetMin}m`;
       }
       syncClockUI();
+      window.lastBlocks = blocks;
       renderDragTrack(stations, trains, blockKm, maxKm);
     };
 
@@ -1026,7 +1136,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
       const session = loadJson(SESSION_KEY, {});
       const pOwned = loadJson(PLAYER_OWNED_KEY, []);
       const isCreator = session.role === 'creator';
-      $('routesEyebrow').textContent = isCreator ? 'CREATOR PREVIEW • NR & ECR ROUTES' : 'NR • ECR • FLAGSHIP ROUTES';
+      $('routesEyebrow').textContent = isCreator ? 'CREATOR PREVIEW • NR & ECR ROUTES' : 'RAILWAY ROUTES';
       $('routesHeading').textContent = isCreator ? 'Routes & Scenarios (Player Preview)' : 'Routes & Scenarios Store';
       $('routesOwnedPill').textContent = `${pOwned.length} OWNED`;
 
@@ -1102,7 +1212,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
       $('pGender').value = profile.gender || '';
 
       $('profileSummaryText').textContent = `Name: ${$('pName').value || '-'} | DOB: ${$('pDob').value || 'Not set'} | Gender: ${$('pGender').value || 'Not set'}`;
-      $('sessionBadge').textContent = `Signed in as ${session.name || 'Railfan'} · ${session.email || session.id || ''}`;
+      $('sessionBadge').textContent = session.guest ? 'Guest mode · data saved in this browser' : `Signed in as ${session.name || 'Railfan'} · ${session.email || session.id || ''}`;
     };
 
     const renderFeedback = () => {
@@ -1126,7 +1236,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
       $('themeBtn').textContent = mode === 'dark' ? '☀' : '☾';
       try { localStorage.setItem('signalx-theme', mode); } catch {}
     };
-    applyTheme(localStorage.getItem('signalx-theme') === 'dark' ? 'dark' : 'light');
+    applyTheme(localStorage.getItem('signalx-theme') === 'light' ? 'light' : 'dark');
     $('themeBtn').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 
     const enterSession = session => {
@@ -1350,7 +1460,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
     document.addEventListener('click', e => {
       const sig = e.target.closest('[data-sig-id]');
       if (sig) {
-        const id = sig.dataset.sigId;
+        const id = sig.dataset.sigId + (sig.dataset.sigDir ? '|' + sig.dataset.sigDir : '');
         const cur = manualAspects[id] || 'G';
         manualAspects[id] = ASPECTS[(ASPECTS.indexOf(cur) + 1) % ASPECTS.length];
         renderStudio();
@@ -1398,7 +1508,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
         const t=(x*dx+y*dy)/den;
         const cross=Math.hypot(x-t*dx,y-t*dy)*111.2;
         return {st,t,cross};
-      }).filter(o=>o.t>0.001&&o.t<0.999&&o.cross<=5)
+      }).filter(o=>o.t>0.001&&o.t<0.999&&o.cross<=(Number($('corrWidth')?.value)||8))
         .sort((u,v)=>u.t-v.t);
     }
     function drawCorridor(a,b,zone) {
@@ -1420,7 +1530,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
       const a=parseStationOrCoord($('startStationInput')?.value||'');
       const b=parseStationOrCoord($('endStationInput')?.value||'');
       if (!a||!b) {notify('Valid station code/name ya lat,lng daalein.');return;}
-      const matches=drawCorridor(a,b,$('wizZone')?.value||'NR');
+      const matches=drawCorridor(a,b,'ALL');
       notify('Rough corridor: '+matches.length+' nearby stations. Rail route not verified.');
     });
     document.addEventListener('click', e => {
@@ -1434,7 +1544,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
       }
     });
 
-    const ZONE_STATIONS = {"NR":[["ABO","ASTHAL BOHAR",28.857765,76.629155],["ABS","ABOHAR",30.1393834225,74.19568617739999],["ACH","Achalganj",26.444642,80.54541499999999],["AFR","ASAFPUR",28.405553,78.905957],["AHH","AHMADGARH",30.683642000000003,75.829518],["AHJU","AHJU",32.02843,76.690156],["AHQ","AHERA HALT",28.926420999999998,77.27862400000001],["AIH","ALAWALPUR I PUR",29.0477960432,77.27163889890001],["AILM","AILAM",29.2719947091,77.2915349414],["AJL","Ajitwal",30.807611,75.33981800000001],["AJTM","AJITGILL MATTA",30.483469,74.863795],["ALL","ALAL",30.377724999999998,75.72074952000001],["ANT","Anantnag",33.738534244499846,75.10713108815253],["AO","AONLA",28.296051,79.16915],["ARH","AMHERA",29.26223824,78.28580221],["ARKA","Arkha",25.867316000000002,81.331277],["ARP","Atrampur",25.572021,81.745663],["ASAN","ASAN",29.40129,76.882594],["ASE","ASAUDAH",28.73653776,76.85877285],["ASI","Arseni",27.243104,80.39386],["ATKS","Atwa Kursath",27.134570267199997,80.2672099268],["ATMO","AITHAL",29.8079295893,78.0436230264],["ATT","ATARI",31.594934000000002,74.607241],["ATW","Atwa Muthia Halt",27.273989999999998,80.415479],["AUR","ATRAULI ROAD",28.0971879576,78.2201080066],["AWL","ALAWALPUR",31.425164,75.642236],["BADK","BARKA",29.0725646906,77.2733021582],["BAHP","Band Hamirpur",26.32975,80.744382],["BAOL","BAOLI",29.140457035199997,77.278015354],["BARL","Baral",28.494092,77.80997500000001],["BASN","BHAINSWAN",29.094392,76.680769],["BAT","Batala Junction",31.8214816,75.1944316],["BBA","BABRALA",28.2664932,78.4034137],["BBMN","BARI BRAHMAN",32.63896,74.916171],["BCU","BHUCHCHU",30.209881999999997,75.0951862],["BDBG","Badhai Balamgarh Halt",30.459894,74.460168],["BDHP","BHUDPUR",29.218093878,77.29116829590001],["BDHY","BUDHI",32.440429,75.432931],["BDXT","BASAI DHANKOT",28.464735,76.983187],["BEJ","Beniganj",27.299916,80.440599],["BFE","BAHAWAL BASI",30.147265,74.279311],["BFN","Bugana",29.258822195,75.8278150574],["BGMU","Bangarmau",26.89181589,80.22205951000001],["BGZ","BAHADURGARH",28.700863000000002,76.930886],["BHDR","Bhadri",25.6766583,81.56775470000001],["BHHZ","BEHTA HAZIPUR HALT",28.719730000000002,77.304041],["BHKL","BHAKRAULI",28.308471,78.474665],["BHM","Bahram",31.197575,75.894193],["BHRL","BHAROLI JUNCTION",32.27104809,75.61637323000001],["BHX","BULLUANA",30.217553000000002,74.78304],["BJ","BAHJOI",28.401499599999998,78.6315064],["BJMR","BAIJNATH MANDIR",32.052625660000004,76.65152893999999],["BJO","BIJNOR",29.3856298,78.14680469999999],["BJPL","BAIJNATH PAPROLA",32.050368999999996,76.632508],["BKDE","BUDHAKHERA",29.378719,76.557193],["BKWA","BAKAYANWALA",30.143292,73.98581800000001],["BLA","BAJALTA",32.762368,74.953339],["BLDL","BALLE-DA-PIR-LA",32.215731,75.932732],["BLND","Bolinna Doaba",31.342859999999998,75.656972],["BLZ","BUDHLADA",29.9217422,75.5496866],["BMHR","BAMANHERI",29.514761999999997,77.70639],["BNGL","BHANGALA",32.0195148161,75.61231335209999],["BNJL","BINJHOL HALT",29.344605,76.92378099999999],["BNN","BARNALA",30.370396799999998,75.5492466],["BNQL","BHANKALA HALT",29.845590837699998,77.4743493237],["BOF","Barog",30.890852900000002,77.0829696],["BPM","BAGPAT ROAD",28.957503,77.272589],["BPRS","BHOGPUR SIRWAL",31.556593699999997,75.6452234],["BQH","Bhanohad Punjab",30.85173825,75.70970576],["BQP","Bighapur",26.3551471,80.6934544],["BRDV","Baradev",26.7017793648,80.4119287744],["BRHL","BARYAL HIMACHAL",32.025465000000004,76.100072],["BRMR","BHARMAR",32.167399,75.954299],["BRMX","Barmi",27.489413,80.56082099999999],["BRSQ","BRAR SQUARE",28.613526,77.14079000000001],["BRW","Bariwala",30.532580000000003,74.65895300000001],["BRZ","BARETA",29.859333900000003,75.69240260000001],["BSC","Bulandshahr",28.3919187,77.8482415],["BSGR","Bhagsar",30.452385,74.40197699999999],["BSKR","BASI KIRATPUR",29.497228000000003,78.213283],["BSPH","BISHANPUR HARYANA",29.274012000000003,76.323906],["BSS","BAHADUR SINGH WALA",30.319025,75.858906],["BSWA","Baiswara",26.284843000000002,80.83471200000001],["BSY","BARSATHI",25.564132999999998,82.473946],["BTG","BASHARATGANJ",28.288009,79.2851956],["BTI","BHATINDA JN",30.209488,74.932083],["BTIC","BHATINDA CANTT",30.19088,74.954044],["BTJ","BISHNATHGANJ",25.801897,81.935379],["BTKD","BHARATKUND",26.6360965,82.12739309999999],["BTU","BARAUT",29.09692,77.273006],["BVW","Bahminiwala",30.548939999999998,74.19313199999999],["BWF","BUTEWALA",31.080357,74.896803],["BWSN","BIJWASAN",28.536700000000003,77.051292],["BWX","BAHMAN DIWANA",30.225526,74.849153],["BWZ","Baddowal",30.862116999999998,75.742678],["BXB","Banga",31.177139,75.999562],["BXC","Barwala",29.367534,75.88703100000001],["BYHA","BARYA RAM",25.566931,82.22659200000001],["BZ","BHARUR",30.165006839,75.8156104224],["BZG","Bilga",31.058267,75.66684099999999],["BZO","BARSOLA",29.394379,76.231711],["CBX","CHAND BHAN",30.445148,74.88002100000001],["CDG","CHANDIGARH",30.7019773,76.82208],["CGH","CHOLANG",31.617259999999998,75.639894],["CH","CHANDAUSI JN",28.458626000000002,78.780268],["CHBR","CHAURE BAZAR",26.469531,82.118735],["CHKB","CHAKKI BANK",32.259653,75.636651],["CHN","Chhina",31.902255,75.271993],["CHNR","CHHAN ARORIAN",32.46131096,75.35904533],["CHWT","Chhaprawat",28.541970328,77.79989095580001],["CIA","CHHEHARTA",31.621878000000002,74.794278],["CJL","CHAJLI",30.042985535099998,75.81228634829999],["CKA","Chak Pakhhewala",30.434234,74.19716],["CKDL","CHAKDAYALA",32.478914,75.304858],["CKKN","CHAK KALAN",32.083103,75.623498],["CKLA","Chak Banwala",30.423043,74.133437],["CKM","Chauki Man",30.814885999999998,75.56567299999999],["CMMG","CHAMUNDA MARG",32.110941000000004,76.421027],["CNDM","Chandi Mandir",30.727071000000002,76.88683900000001],["CNKP","CHANAKYAPURI",28.591905,77.172004],["CPS","CHANDPUR SIAU HALT",29.13201,78.27585499999999],["CTW","Chhintanwala",30.365958000000003,76.014229],["CTZ","CHAUNTRA BHATERH",32.005534999999995,76.74671000000001],["CWN","Charawan",30.501186999999998,74.578082],["CXA","Chandsara",28.876213999999997,77.725745],["DAU","Dagru",30.834858,75.047442],["DAVJ","D.A.V.C.H. JALANDHAR",31.346977000000003,75.56132],["DBD","DEOBAND",29.680031500000002,77.67087339999999],["DBN","Dhablan",30.3379133215,76.276917865],["DBSI","DAYA BASTI",28.667329000000002,77.17138999999999],["DDK","Dhindsa",30.895838,74.738503],["DDN","DEHRADUN",30.3140377,78.0336011],["DDY","DUDWINDI",31.237553,75.258143],["DEC","DELHI CANTT",28.613534,77.116577],["DEE","DELHI SARAI ROHILLA",28.662992,77.187106],["DHPR","DAPPAR",30.5176409515,76.8075098584],["DHRJ","DHIRGANJ",25.745642,81.924339],["DHRN","DHURANA",29.253606,76.803295],["DHW","Dhariwal",31.949113,75.32156499999999],["DHY","DHARODI",29.6399235976,76.0559746887],["DIB","DIBAI",28.19378,78.303084],["DKT","DHULKOT",30.395686,76.78753499999999],["DKZ","DELHI KISHANGANJ",28.664731999999997,77.201256],["DLI","OLD DELHI",28.661815999999998,77.228356],["DLPI","INDRAPURI",28.628342466499998,77.14358825779999],["DMP","Dharampur Himachal",30.900491,77.023914],["DMPR","DHARAMPUR",28.150306,78.265728],["DMW","Dalmau Junction",26.075249999999997,81.05365],["DN","DHANARI",28.3284610746,78.50959573360001],["DNN","Dina Nagar",32.134789,75.467351],["DNX","Dhansu",29.211731,75.801658],["DOC","Daun Kalan",30.3792190643,76.4585689563],["DODH","Dodh",30.841607,74.52193700000001],["DRE","DHOGRI",31.40278,75.635791],["DRLA","DAURALA",29.114015000000002,77.70616000000001],["DSA","DELHI SHAHDARA",28.673098,77.293154],["DSJ","DELHI SAFDARJUNG",28.582121,77.186969],["DTN","DHAMTAN SAHIB",29.688827,76.004006],["DTW","DATEWAS",29.893255,75.616682],["DUB","DABTARA",28.368424,78.991164],["DUI","DHURI JN",30.372740999999998,75.86660300000001],["DULP","Daulatpur Haryana",29.452122999999997,75.88859],["DWJ","DWARKAGANJ",26.316418,82.109076],["DWO","DOIWALA",30.175451000000002,78.12218],["DXH","DUHAI",28.730283,77.480363],["DYP","Daryapur",26.182799,81.248588],["DZA","DASUYA",31.80853,75.657932],["FAP","FAKHARPUR HALT",28.846965,77.293521],["FDK","FARIDKOT",30.682857,74.76137999999999],["FKA","Fazilka",30.408641,74.02541699999999],["FN","Farukhnagar",28.467066,76.828486],["FRD","FARHEDI",28.711716968,78.7937161591],["FRH","Farhatnagar",27.081164,80.143212],["FSR","FAQARSAR",30.189431000000003,74.57257200000001],["FTC","Fatehpur Chursi",26.843511,80.26179],["FTH","FATUHI",30.056984,73.871319],["FZP","Firozpur City",30.962007,74.600792],["FZR","FIROZPUR CANT",30.942486,74.61843900000001],["GAJU","Gaju Halt",27.204231,80.37297299999999],["GDB","GIDDARBAHA",30.201319,74.663342],["GDHA","GODHA",28.005897,78.141225],["GGKR","GOVINDGARH KHOKHAR",29.992439273899997,75.80832813660001],["GGN","GURGAON",28.489165,77.010739],["GHA","GOLEHWALA",30.789872,74.70440599999999],["GHE","GHEVRA",28.691982000000003,76.99853599999999],["GHG","GHAGGHAR",30.6111449411,76.84804777400001],["GHGL","GHAGWAL",32.504286,75.213604],["GHH","GARHI HARSARU",28.43755,76.929697],["GHNA","GOHANA",29.140297,76.68937799999999],["GHRI","Ghori Halt",27.373959,80.503293],["GHS","Guru Harsahai",30.715001,74.399987],["GILA","GHIALA",32.151615,75.64393899999999],["GILL","GILL",30.840521000000003,75.848169],["GJMB","Ganjmuradabad",26.987889000000003,80.177008],["GJUT","GANGSAR JAITU",30.445082000000003,74.87951100000001],["GJW","Gajuwala",29.585509000000002,75.871735],["GLBN","GUJRAN BALWA",29.4068014069,77.301364624],["GLH","Gulaothi",28.582962,77.801799],["GMM","Gumman",30.842438,76.97194],["GNA","GONEANA",30.318715,74.90948],["GNTR","Gauntra Halt",27.134445803800002,80.21785643429999],["GNZ","Gahndran Halt",31.117935,75.424279],["GOD","GIDARPINDI",31.152633,75.12451399999999],["GRMR","Garhi Manikpur",25.786329,81.40315299999999],["GRN","GURNAY",29.874366636999998,75.80467660219999],["GRZ","Gurthuri",29.648169000000003,76.177379],["GSB","GARNA SAHIB",31.7805618081,75.65349208250001],["GSGJ","Ghausganj",27.135126874500003,80.2918266571],["GSO","GHASO",29.531288,76.14336899999999],["GSP","Gurdaspur",32.044111,75.420769],["GSR","Garhshankar",31.21799,76.14241700000001],["GTF","GUMTHAL",28.484002,78.757645],["GTQ","Gumtali Halt",31.065852,75.636453],["GTRA","GOTRA HALT",28.807889,77.30096],["GUH","GULDHAR",28.703751999999998,77.455792],["GULR","GULER",32.004278,76.151266],["GUNS","GHUNAS",30.320113000000003,75.420592],["GXG","Geong",29.8223584375,76.466397041],["GZN","NEW GHAZIABAD",28.674404,77.43800800000001],["GZS","GIANI ZAIL SINGH SANDHWAN",30.613851,74.801905],["HIND","HIND",29.530388830099998,77.3634743811],["HLDR","HALDAUR",29.290081553100002,78.275060462],["HMI","HIMMATANA",30.458736,75.867119],["HMK","HINDUMALKOTE",30.147102999999998,73.925834],["HMQ","HIMMATPURA",29.750497,75.860597],["HRDR","HARSAR DEHRI",32.104872,76.03849100000001],["HRNR","HIRA NAGAR",32.487007000000006,75.268733],["HRW","HARRAWALA",30.260892,78.097705],["HSQ","HUSAINPUR",31.301125,75.320851],["HSX","Hoshiarpur",31.5240737,75.9055848],["HW","HARIDWAR JN",29.947787,78.15489899999999],["HYA","HADIAYA",30.337054,75.477006],["HZN","Hazrat Nagar Halt",28.633331000000002,78.665909],["HZR","Hafizpur",28.671653,77.785833],["IDM","Indemau",26.318344,80.767021],["IHP","INCHHAPURI",28.319499,76.7189807],["IKK","IKKAR",29.891989,78.099997],["IRA","ISRANA",29.291379,76.85285999999999],["ISM","ISMAILA HARYANA",28.796977000000002,76.74656300000001],["JAT","JAMMU TAWI",32.706975,74.880117],["JBD","Jalalabad",30.60775,74.268446],["JBW","Jhabelwali",30.510447,74.602033],["JCY","JIND CITY",29.309693,76.317477],["JDNX","JOGINDER NAGAR",31.988433,76.788887],["JDW","JARAUDA NARA",29.42673,77.705438],["JGN","Jagraon",30.801197,75.47275900000001],["JGW","JOGIWALA",31.093842,75.067432],["JHK","JETHUKE",30.288215,75.318381],["JHL","JAKHAL JN",29.8018131127,75.8245009833],["JHWR","Jhawar",32.002349,75.377777],["JIND","JIND JN",29.328875999999998,76.28961699999999],["JJJ","Jaijon Doaba",31.349656,76.134971],["JJT","JAI JAI WANTI",29.16948,76.36926500000001],["JK","Jakolari",32.218706,75.545676],["JMKR","JAWLMUKHI ROAD",32.015744000000005,76.226427],["JNA","JULANA",29.120124,76.396508],["JNU","JAUNPUR JN",25.762849,82.69969599999999],["JRJ","JARGAON",28.560472,78.768653],["JSKA","JATAULA SAMPHKA",28.372602,76.799492],["JTH","Jhoktahal Singh",30.80909,74.495544],["JTO","Jutogh",31.100734,77.122043],["JUA","JARAUNA",25.557129999999997,82.399136],["JWLS","JAWAN WALA SHEHAR",32.14165,76.003772],["JWN","Jiwa Arain",30.673761,74.355654],["JWP","JWALAPUR",29.928457,78.120775],["KAGR","KAGANGARH",29.839460000000003,75.739115],["KALI","Kaili",28.785394,77.75277],["KANO","Kanoh",30.992082999999997,77.11800600000001],["KASH","Kulthamabdullashah Halt",31.203335000000003,75.848386],["KAT","KHATAULI",29.273712,77.736988],["KAWL","KANDWAL HALT",32.282959,75.76982299999999],["KBE","KUREBHAR",26.409469,82.111598],["KBU","KASU BEGU",30.856795,74.671641],["KD","KUNDARKHI",28.680444428799998,78.7880650638],["KDF","KHUNDAUR",26.020077,82.01505399999999],["KDZ","Kandaghat",30.965544,77.106996],["KEG","KARENGI",28.346844,79.041353],["KEJ","Kathleeghat",31.021478000000002,77.103224],["KEX","KHEKRA",28.871499999999997,77.288916],["KGKD","Kang Khurd",31.126338,75.213236],["KGMR","KANGRA MANDIR",32.09448999999999,76.276521],["KGRA","KANGRA",32.085157,76.26256500000001],["KHHJ","Khatkar Kalan",31.166967,76.02555000000001],["KHNM","Kunda Harnamganj",25.714175,81.509547],["KHV","KARAINTHI",29.0138203113,76.4817815491],["KIP","KHALILPUR",28.274856,76.67836199999999],["KIQ","Khai Phemeki",30.901616999999998,74.55121799999999],["KIU","KINANA",29.227482,76.336659],["KIY","Kalayat",29.679483800099998,76.2281810498],["KJA","KHAJURHAT",26.525308,82.126813],["KJLU","KHARI JHALU",29.331864,78.21890400000001],["KJTW","KAJGAON TERHWAN",25.685669,82.70545000000001],["KJY","Khurja City",28.252454,77.84116100000001],["KKL","KALA BAKRA",31.4751812122,75.63034779659999],["KKP","KOT KAPURA",30.578495999999998,74.818173],["KKRL","Kakrala",30.367614999999997,76.074534],["KLE","Kaithal",29.792735,76.397796],["KLI","Kauli",30.418387999999997,76.51987899999999],["KLK","Kalka",30.837667,76.931759],["KLSX","Kaulseri",30.369503,75.941435],["KLWL","KILANWALI PUNJAB",30.137221,74.11242],["KLWN","KALWAN",29.701333,75.952638],["KMTI","Kumarhatti",30.889186,77.05598099999999],["KNDI","KANDRORI",32.184403,75.668807],["KNG","Kathunangal",31.7287,75.015194],["KOTI","Koti",30.852821,76.994519],["KPKI","QASIMPUR KHERI",29.182769999999998,77.28593],["KPLR","KOPARLAHAR",32.05191,76.25044299999999],["KQL","KANDHLA",29.324701,77.293239],["KRHR","Kharar",30.726293624427043,76.6360420268029],["KRSW","Kohar Singhwala",30.76024,74.44582399999999],["KRTN","KIRTI NAGAR",28.6469294838,77.145074025],["KRZ","KHARAWAR",28.83154,76.681044],["KS","KHETA SARAI",25.965774583199998,82.6886636169],["KSA","KHASA",31.610411,74.714584],["KSDE","KARSINDHU",29.392008,76.731866],["KTF","KOT FATTEH",30.120715999999998,75.087931],["KTHU","KATHUA",32.397897,75.551922],["KTKL","KOTLI KALAN",30.0411022365,75.297550556],["KTPK","KOTHA PAKKI",30.143767,73.966186],["KTW","KOTDWARA",29.742927896,78.52116372309999],["KUDN","Kudni",29.777708816700002,75.8447011951],["KUP","KUP",30.6007316295,75.852845957],["KUPR","Khurdpur",31.424854,75.72317],["KURO","Korari",26.48788,80.529002],["KWJ","KHOJEWALA",31.359247,75.47495599999999],["KWMD","KUMBHAWAS MUNDA",28.255391,76.660871],["KXH","KAPURTHALA",31.366846,75.38272400000001],["KXK","Kharkhauda",28.833444999999998,77.73904300000001],["KYY","Kariha",31.146278,76.068043],["KZH","KILA ZAFARGARH",29.0805810005,76.4289531995],["KZI","KHANDRAWALI",29.382584655000002,77.2938848779],["KZS","KUAKHERA HALT",28.546470999999997,78.76651700000001],["KZW","KATAR SINGHWALA",30.154130000000002,75.01084399999999],["KZX","KHUDDA KORALA",31.729693,75.647484],["LDCY","LODI COLONY",28.579455000000003,77.216548],["LDK","Ladhuka",30.49849,74.119614],["LGO","LalgopalGanj",25.642195,81.630185],["LHA","LEHRA GAGA",29.937832,75.810079],["LHM","LEHRA MUHABBAT",30.236037,75.162817],["LKW","Lakhewali",30.447834,74.341781],["LLJ","LalGanj",26.172392000000002,80.973175],["LLU","LALRU",30.479756,76.7941],["LMN","Lachhmanpur",26.050472,81.25726300000001],["LNK","LOHIAN KHAS JN",31.165462,75.196445],["LNS","LUNSU HALT",32.018944,76.1797],["LPNR","LAJPAT NAGAR",28.57927,77.244136],["MAH","Madhoganj",27.117963000000003,80.135457],["MASK","MAISAR KHANA",30.099805,75.13917000000001],["MAUR","MAUR",30.062745999999997,75.22772],["MAY","MARIAHU",25.597006,82.598166],["MCV","MACHARYA",28.772575,78.80370199999999],["MDLA","MUNDLANA",29.212025,76.757452],["MDNR","MODINAGAR",28.827907,77.571716],["MDPB","MADHOPUR PUNJAB",32.359168000000004,75.594728],["MEM","MAU AIMMA",25.698324,81.91377],["MEQ","MALETHU KANAK",26.60377,82.124891],["MET","MALERKOTLA",30.529403,75.87169200000001],["MEX","MUKERIAN",31.941873,75.61183799999999],["MFM","MAHALAM",31.018428,74.706748],["MG","Modelgram",30.891527,75.83618299999999],["MGLP","MANGOLPURI",28.6832457826,77.0905744531],["MGRP","MEGH RAJ PURA",32.079397,76.07141899999999],["MGWD","Mahngarwal Doaba",31.325405,76.088969],["MGWN","MAHGAWAN HALT",25.817255999999997,82.69625099999999],["MIH","MIHRAWAN",25.871178,82.694333],["MJHL","MAJADA HALT",28.461762,78.74320900000001],["MKHI","Makhi",26.661427,80.46113700000001],["MKLI","MAKRAULI",28.946971,76.62755],["MKS","Muktsar",30.47821,74.514271],["MLDE","MADLAUDA",29.399824,76.809711],["MLKH","Mulewal Khaihra",31.102966,75.29969399999999],["MLW","Mallanwan",27.0362379616,80.1583349207],["MLX","Mullanpur",30.83811,75.66501600000001],["MNDR","MANDI DHANAURA",28.953119,78.26149799999999],["MNHL","MAJHAIRAN HIMACHAL",32.046378,76.60279299999999],["MNJR","Manjhlepur",25.994578,81.178625],["MNKN","MANIKALAN HALT",25.917549,82.691157],["MNWL","MANWAL",32.769105,75.13222499999999],["MNZ","MANANI",29.884915,77.498609],["MOGA","Moga",30.817296,75.16846699999999],["MOM","Maman",28.330372,77.86108700000001],["MOPR","MOHANPURA",29.992445,73.845031],["MOT","MALOUT",30.184671,74.49550799999999],["MOTC","MOTICHUR",29.981150000000003,78.177678],["MOZ","MUZAFFARNAGAR",29.468689,77.707807],["MQC","MUNDKA",28.6884911989,77.0285688654],["MQS","Malsian Shahkot",31.110293,75.354756],["MRTL","MIRTHAL",32.112895,75.608482],["MSOD","MASODHA",26.709217000000002,82.12533900000001],["MSP","MANSURPUR",29.355377,77.719182],["MSSD","Maheshari Sandhuan",30.848579,74.992929],["MSTH","Misrikh Tirath",27.422483999999997,80.530303],["MSZ","MANSA",29.989694999999998,75.402584],["MTC","MEERUT CITY",28.977610000000002,77.675106],["MTPR","Raimehatpur",31.405746999999998,76.32431100000001],["MUD","MURADNAGAR",28.759017,77.506774],["MUT","MEERUT CANT",29.015997000000002,77.686937],["MUZ","MOHIUDDINPUR",28.885405000000002,77.621531],["MWX","MALLANWALA KHAS",31.0470049078,74.8134271344],["MXH","MAKHU",31.105935,74.983505],["MXP","Malupota",31.184014,75.965393],["MYE","Mandhali",31.204703000000002,75.831855],["NAS","Nasrala",31.497981000000003,75.84640800000001],["NBA","Nabha",30.363819,76.14639600000001],["NDBT","NANDPUR BHATAULI",32.013177,76.115499],["NGL","NANGAL",29.832554,77.62227],["NGRS","NAGROTA SURIYAM",32.051899,76.09101],["NGRT","NAGROTA",32.108728,76.38879399999999],["NHF","Nihasta Halt",26.212312999999998,80.92503500000001],["NLH","NAULTHA",29.318787999999998,76.889707],["NM","Naimisharanya",27.355137,80.484435],["NNGL","Naya Nangal",31.378961,76.35421099999999],["NNKR","Nanaksar",30.803353,75.419984],["NNO","NANGLOI",28.686261000000002,77.05696599999999],["NNX","NANAUTA",29.712202,77.442397],["NOLI","NOLI",28.746571,77.31077099999999],["NPX","NARINDARPURA",29.951767,75.476271],["NRM","Nurmahal",31.081588999999997,75.601431],["NRNR","Nurnagar",28.915414000000002,77.71298900000001],["NRO","Nakodar Junction",31.111697,75.47560800000001],["NRVR","NARAINA VIHAR",28.6376790996,77.1415966599],["NRW","NARWANA JN",29.588632,76.109286],["NSS","Nawanshahr Doaba Junction",31.1213,76.108571],["NSU","NISUI",28.290931,79.236446],["NTG","NURSRATABAD KHARKHAR",28.775277,77.307785],["NUPR","NURPUR ROAD",32.281043,75.852903],["ORKI","ORKI",30.091597,73.891318],["PBJM","Pabnawa Jasmahinder Halt",29.895695706599998,76.6527179736],["PDS","Pindarsi",29.9189828048,76.70440469360001],["PFM","PHAPHAMAU JN",25.524255999999998,81.866406],["PHRH","PANCH RUKHI",32.056252,76.564492],["PHS","Ferozeshah",30.887454,74.78411],["PHWR","Pehowa Road",29.88477778,76.6204606189],["PHX","PATHAKPUR",28.369685,78.580494],["PJA","PAJIAN",31.264295,75.288498],["PJK","PANJ KOSI",30.137676000000003,74.057408],["PKDE","PILU KHERA",29.354607,76.49388],["PKK","PAKKI",30.164759,74.35550400000001],["PKZ","PIPLI PAKHI KALAN",30.732663,74.732879],["PLMX","PALAMPUR HIMACHAL",32.069052,76.54001000000001],["PLP","PHULPUR",25.552533999999998,82.091535],["PLT","Pirthala Llauda",29.628831,75.866432],["PM","PALAM",28.585656,77.09295],["PMH","Parao Mahna",30.811762,75.272772],["PMQ","Parna Nand",32.169809,75.49578699999999],["PPB","Partabpura",31.052119,75.71438400000001],["PPDE","PANDU PINDARA",29.307976,76.37130800000001],["PPU","PIPARPUR",26.137823,82.038949],["PQN","Pariawan Kalakankar Road",25.825794000000002,81.368601],["PQY","PABLI KHAS",29.05601,77.698335],["PRAR","PAROR",32.08098,76.460155],["PRG","PRAYAG",25.467939,81.867081],["PRI","PATHRI",29.851996,78.076506],["PRKE","PURUA KHERA",28.38702,78.94859100000001],["PRTP","PARTAPUR",28.925112000000002,77.648699],["PT","PATLI",28.399583000000003,76.85347200000001],["PTA","Patiala",30.344248999999998,76.4041],["PTE","Patiala Cantt.",30.341138,76.379064],["PTK","PATHANKOT",32.271804,75.644427],["PTNR","PATEL NAGAR",28.660009076599998,77.15626035310001],["PTRD","PATAUDI ROAD",28.350738,76.755565],["PTRJ","PATTI RAJPURA HALT",32.068766000000004,76.53987000000001],["PTYR","Patiyara",26.627948,80.476502],["PUL","RAMPURA PHUL",30.269357000000003,75.23737999999999],["QRP","KILA RAIPUR",30.759177,75.82748600000001],["QSR","KANSRAO",30.0785698608,78.1417954028],["QTP","Quatabpur",29.763968,76.349742],["RAK","Ramkot",27.534312,80.59740799999999],["RBK","REOTI BAHORA KHERA",28.318709,79.107047],["RCF","KAPURTHALA RAIL COACH FACTORY",31.326976000000002,75.34282],["RCP","Ramachandrapur",25.996484000000002,81.267274],["RDV","Radha Balampur",26.083856,81.107034],["RG","RAJGHAT NARORA",28.235655,78.353587],["RGB","RAMGANGA",28.298118,79.375029],["RHU","Rahon",31.059323805951863,76.10892366617918],["RHW","ROHIRA GHALUGHRA",30.6369312333,75.8416662744],["RJK","RAJA KA SAHASPUR",28.626216,78.780097],["RKSH","RISHIKESH",30.107173,78.287498],["RKX","RUKHI",29.090127000000003,76.679535],["RLS","ROMANA ALBEL SINGH",30.510636,74.850048],["RMC","Ram Chaura Road",25.609488,81.686954],["RMGJ","RAMGANJ",26.049173999999997,82.020731],["RMJK","RAM NAGAR J K",32.863528,75.14542599999999],["RNA","ROHANA KALAN",29.575725,77.68575799999999],["ROHN","ROHEDNAGAR HALT",28.7611280103,76.8140929907],["ROK","ROHTAK JN",28.890904,76.57955000000001],["RPHR","Raipur Hariyana Junction",29.158401,75.772834],["RPMN","RAMPURMANI HARA",29.8055980689,77.4598714294],["RRS","Raghuraj Singh",26.255836,80.87966899999999],["RRW","Roranwala",30.444112,74.25620300000001],["RWL","RAIWALA",30.032143,78.209877],["SAF","SALKHAPUR",25.655084,82.680471],["SAG","SANGRUR",30.2437913998,75.8305174701],["SASN","SAS NAGAR MOHALI",30.666125,76.739952],["SCPD","SUCHIPIND",31.343172,75.621561],["SCQ","Sham Chaurasi",31.45851,75.76642],["SDPR","SARDAR PATEL ROAD",28.595813,77.167107],["SDZ","Sindhar",31.110308,75.241169],["SEPR","SHERPUR",28.919358,78.25287],["SEQ","SEKHA",30.380452,75.643764],["SFA","SANHERA HALT",28.903375,77.28233900000001],["SFDE","SAFIDON",29.39793,76.66142400000001],["SFM","SUNAM",30.130335000000002,75.808761],["SFPR","Safipur",26.744343999999998,80.35476700000001],["SGRR","SANGAR",32.80617,75.044078],["SGS","Shoghi",31.038759000000002,77.12423700000001],["SHTS","Sambhal Hatim Sarai",28.596912,78.568241],["SHZ","Summer Hill",31.107469,77.138165],["SJM","Sajuma",29.726968,76.296444],["SJNP","SUJANPUR",32.31198,75.61346499999999],["SKF","SAKHOTI TANDA",29.192626,77.71804900000001],["SLHP","SULAH HIMACHAL PRADESH",32.070953,76.475805],["SLR","Salogra",30.934311,77.130516],["SLWR","SILAWAR",29.505405,77.345001],["SMBX","SAMBA",32.528358000000004,75.120256],["SMDP","SHAHABAD MOHAMADPUR",28.560927,77.071838],["SMF","SAMAR GOPALPUR",28.9608890803,76.51864460750001],["SML","Shimla",31.102794,77.159932],["SMLT","SAMLOTI",32.098872,76.360945],["SMQL","SHAMLI",29.444596999999998,77.316231],["SNAP","SONA ARJUNPUR",29.7582805083,77.4525283289],["SNB","Satnaur Badesron",31.257426,76.110741],["SNX","SANEH ROAD",29.689652272500002,78.4494025903],["SOHL","Sohal",31.974211,75.348341],["SOJ","SAROJINI NAGAR",28.581210000000002,77.196287],["SOL","Solan",30.907937,77.097531],["SPB","Sonekpur Halt",28.630277,78.69314200000001],["SPGL","Sarai Gopal",25.548656,81.822277],["SPPR","SHUDNIPUR",25.626255,82.64049800000001],["SPZ","SAMPLA",28.781933000000002,76.773299],["SQJ","Saila Khurd",31.292873999999998,76.07770599999999],["SQK","Shankar",28.560827504028268,77.1402539871633],["SQR","SULTANPUR LODI",31.211713,75.203016],["SRM","Sarna",32.252678,75.57852799999999],["SRMP","Sirsi Mukhdumpr",28.633209,78.635169],["SSB","SHAKURBASTI",28.680227328700003,77.1299115857],["SSKA","SISARKA",28.431279,78.846279],["SSZ","SADDA SINGHWALA",30.0282558081,75.32479556150001],["SUJR","SUJRA",29.012729,77.26134099999999],["SULH","Sulhani",30.871949,74.865129],["SUNM","SUNAMAI HALT",28.097372,78.22052500000001],["SWDE","SIWAHA",29.340294,76.456292],["SWE","SIWAITH",25.577037999999998,81.86926100000001],["SWG","Sidhwan",31.095558,75.54695000000001],["SWNR","SEWA NAGAR",28.579299000000002,77.22770799999999],["SWO","Sonwara",30.894075,77.004229],["SWX","Saidanwala",30.917223,74.679664],["SXE","SILA KHERI HALT",29.389883,76.612939],["SYC","SARAI CHANDI",25.5394209652,81.97958463810001],["TAPA","TAPA",30.302839,75.366053],["TBTN","THANA BHAWAN TN",29.581129999999998,77.402047],["TDO","TANDA URMAR",31.672179,75.637595],["THBN","THANA BHAWAN",29.592663211399998,77.4104337677],["THJ","TALHERI BUZURG",29.766916000000002,77.64430899999999],["THW","THARWAI",25.539218856799998,81.91469331479999],["TIK","Tik",29.8508008993,76.52731516850001],["TKRP","Tikauli Rawatpur",26.399047,80.613163],["TLRA","TALARA",32.239023,75.903937],["TNDE","Thanesar City",29.966374000000002,76.824336],["TPZ","TAPRI JN",29.915727999999998,77.58327200000001],["TQA","Takia",26.311678999999998,80.782017],["TQL","Theh Qalandar",30.463401,74.086947],["TRPL","TRIPAL HALT",32.00601,76.204696],["TSL","Taksal",30.845271,76.954267],["TSS","TALLI SAIDASAHU",31.03264,74.748404],["TUN","TOHANA",29.7266,75.904581],["TVI","Taradevi",31.0758,77.139253],["TWB","Talwandi",30.861364000000002,74.92363399999999],["UBN","Ubarni",26.118214000000002,81.163629],["UCA","UCHANA",29.466064000000003,76.178544],["UCB","UNCHI BASSI",31.860857,75.643654],["UCR","Unchahar Junction",25.902315,81.30014299999999],["UGU","Ugu",26.804337999999998,80.299391],["UHL","Una Himachal",31.478782000000002,76.27566],["UHP","UDHAMPUR",32.92664,75.154881],["UKN","Uklana",29.498980000000003,75.883133],["URPR","UGRASENPUR",25.568212,82.189171],["VJPJ","VIJAYPUR JAMMU",32.57197,75.020996],["VKA","Verka Junction",31.665699,74.931669],["VNN","BHANAUR",25.573159999999998,82.530022],["VPO","BHUPIA MAU",25.875223000000002,81.970286],["VRH","VIRBHADRA",30.074509,78.251864],["VVB","VIVEKA VIHAR",28.673319000000003,77.31951000000001],["VVKP","VIVEKANAND PURI HALT",28.664098,77.183702],["WDJ","Wanderjatana",30.564802,74.740729],["WRGN","WARIGAON NEWADA",25.586146,82.56831600000001]],"ECR":[["BGS","Begu Sarai",25.4253,86.13448],["DPL","Danauli Phlwria",25.42047,86.24941],["GRPA","Garhpura",25.65472,86.20904],["LKN","Lakhminia",25.42607,86.30927],["LAK","Lakho",25.41636,86.205],["SKJ","Sahibpur Kamal Jn",25.42704,86.40013],["TIL","Tilrath",25.44118,86.06853],["UMNR","Umeshnagar",25.46109,86.4312],["CRQ","Charpokhari Halt",25.36152,84.4876],["GQN","Garhani",25.41189,84.56962],["HSB","Hasanbazar Halt",25.26658,84.3493],["PIRO","Piro",25.32136,84.42054],["SRMN","Semraon",25.39516,84.52704],["UWNR","Udwant Nagar Halt",25.49653,84.61131],["BIRL","Biraul",25.93706,86.23373],["LNO","Lohna Road",26.22088,86.22906],["MGI","Manigachi",26.21372,86.1466],["BELA","Bela",24.97843,84.98135],["CKH","Chakand",24.89014,84.99549],["KRJR","Karjara",24.8083,85.15184],["NYM","Neyamatpur",24.93721,84.98834],["PMI","Paimar",24.80693,85.11241],["WZJ","Wazerganj",24.81312,85.22564],["JHD","Jehanabad",25.22471,84.98996],["JHDC","Jehanabad Court",25.20114,84.98416],["MDE","Makhdumpur Gaya",25.07713,84.97911],["THA","Tehta",25.11307,84.98502],["BHB","Badla Ghat",25.55376,86.58714],["DHT","Dhamara Ghat",25.59082,86.59952],["FNO","Fungo Halt",25.61873,86.60448],["SRY","Sirari",25.13285,85.95259],["BHGJ","Bihariganj",25.7326,86.99265],["BDMA","Budhma",25.90277,86.85701],["DMH","Dauram Madhepura",25.90851,86.78264],["MEE","Methai",25.90701,86.72459],["MRIJ","Murliganj",25.88851,87.00045],["GGH","Ghogardiha",26.28277,86.4685],["KHTN","Khutauna",26.49436,86.39741],["LKQ","Laukaha Bazar",26.5432,86.46301],["MHRL","Mahrail",26.29408,86.28478],["TMA","Tamuria",26.24572,86.35276],["VPH","Vachaspati Nagar",26.4002,86.32516],["KTI","Kanti",26.19894,85.28509],["KVC","Kaparpura",26.17989,85.30923],["MHL","Mahwal",26.30186,85.12631],["MTR","Motipur",26.25704,85.1682],["NRV","Nariyar",26.24038,85.21764],["BEHS","Bihar Sharif",25.20612,85.53907],["EKR","Ekangarsarai",25.22248,85.23226],["HRT","Harnaut",25.37176,85.54072],["HIL","Hilsa",25.31735,85.27708],["IPR","Islampur",25.13858,85.2173],["NLD","Nalanda",25.12236,85.46277],["PQE","Pawapuri Road",25.15921,85.51171],["RRE","Rahul Road",25.27419,85.53093],["RGD","Rajgir",25.03307,85.4147],["SILO","Silao",25.0786,85.43464],["SOW","Suhsarai",25.27395,85.53003],["WENA","Wena",25.32662,85.53196],["BBE","Baghi Bardiha",24.95308,85.62333],["BFX","Baghi Ghauspur",25.05195,85.68403],["CTHT","Chatar Halt",24.84214,85.49537],["KSC","Kashi Chak",25.0708,85.71875],["MZW","Manjhwe",24.81429,85.30663],["NWD","Nawadih",24.88676,85.54865],["TIA","Tilaya",24.822,85.4011],["WRS","Waris Aleganj",25.01543,85.64218],["AMO","Amolwa",27.21116,84.47849],["AWS","Aswani Halt",27.15958,84.05184],["BUG","Bagaha",27.13004,84.06699],["BTH","Bettiah",26.80588,84.52296],["BRU","Bhairoganj",27.15142,84.2424],["BKF","Bhikhna Thori",27.3336,84.61057],["CAMU","Chamua",27.1377,84.40083],["CAI","Chanpatia",26.94163,84.53064],["GAH","Gawnaha",27.26984,84.52018],["GKA","Gokhula",27.06981,84.53976],["HIR","Harinagar",27.15665,84.32451],["KPB","Kharpokhra",27.14257,84.15269],["KUMB","Kumarbagh",26.87452,84.51158],["MJL","Majhowlia",26.80277,84.61914],["MRJD","Marajdwa",27.04305,84.60192],["NKE","Narkatiaganj Jn",27.10504,84.46404],["SAHI","Sathi",27.01589,84.50386],["STF","Sikta",27.02436,84.68054],["VKNR","Valmikinagar Rd",27.19506,84.03455],["NDU","Nadauj",25.29654,85.01734],["NDW","Nadwan",25.39669,85.06567],["PRBZ","Parsa Bazar",25.55002,85.11888],["PFT","Pothahi",25.48661,85.09864],["PPN","Punpun",25.48823,85.09877],["TEA","Taregna",25.35523,85.03811],["MKI","Bapudham Motihari",26.65552,84.90525],["BMKI","Bapudham Motihari",26.65573,84.90529],["CAA","Chakia",26.41718,85.04636],["HRNG","Harpur Nag Halt",26.38642,85.07714],["JDR","Jiwdhara",26.58172,84.90687],["MSDH","Masnadih",26.95811,84.83261],["MAI","Mehsi",26.3549,85.09632],["PPA","Pipra",26.48978,84.98573],["RGH","Ramgarhwa",26.87384,84.79715],["RXL","Raxaul Jn",26.98702,84.84456],["SGL","Sagauli Jn",26.75819,84.73934],["SRA","Semra",26.71195,84.8137],["AUI","Aurahi",25.82302,87.13505],["BNKI","Banmankhi Junction",25.88509,87.19366],["BAKT","Barhara Kothi",25.77694,87.09632],["JNKR","Janakinagar",25.8816,87.11695],["RBN","Raghubans Nagar",25.75671,87.06006],["RPLY","Rupauli",25.87933,87.05794],["SRSI","Sarsi",25.86332,87.28522],["SKHK","Sukhasan Kothi",25.84139,87.1521],["XBKJ","Bikramganj",25.21891,84.27373],["GNK","Garhnokha",25.09724,84.12284],["KADH","Khairadih Halt",25.03505,84.05472],["MANI","Mani Halt",25.17399,84.23127],["SJV","Sanjhauli Halt",25.14389,84.19103],["BYP","Baijnathpur",25.90101,86.65377],["GEB","Garh Baruari",26.01935,86.6056],["KKNH","Karukhirharnagar Halt",25.89117,86.61649],["KFA","Koparia",25.66104,86.59816],["PGC","Panchgachia",25.96929,86.59822],["PMYA","Parminiya Halt",25.82656,86.59504],["SHC","Saharsa Jn",25.87521,86.59495],["SBV","Simri Bhakhtiyarpur",25.72086,86.59738],["SBM","Sonbarsa Kacheri",25.79381,86.59566],["HBP","Harpar Bochaha",25.60344,85.75716],["MOG","Mohiuddinnagar",25.6063,85.70332],["NNNL","Nandani Lagunia",25.62541,85.63138],["SPP","Shahpur Patoree",25.63943,85.5813],["VPN","Vidyapatinagar",25.60197,85.80234],["EKH","Eksari Halt",25.13497,85.88932],["KSMB","Kastla Kasmabad",25.11494,85.79836],["SHK","Sheikpura",25.13209,85.85402],["BGU","Bairgania",26.73828,85.27333],["DAG","Dhang",26.7174,85.3533],["DUMR","Dumra",26.57699,85.53364],["GARA","Garha",26.42629,85.52097],["RIGA","Riga",26.64454,85.42571],["RUSD","Runnisaidpur",26.41058,85.51969],["LLP","Lalitgram",26.35666,87.01227],["NMA","Nirmali",26.30532,86.57462],["SOU","Supaul",26.11756,86.60302],["TB","Tharbitia",26.21853,86.65738],["AYRN","Akshaywat Rai Nagar",25.68877,85.31541],["CSR","Chak Sikandar",25.67672,85.36525],["DES","Desari",25.66836,85.40877],["MNO","Mehnar Road",25.65431,85.50448],["SDG","Sahadai Buzurg",25.66149,85.45509],["AMLO","Amlo",23.76889,85.98023],["BRMO","Bermo",23.7725,85.95589],["BHME","Bhandaridah",23.75667,86.0551],["BKRO","Bokaro Thermal",23.78515,85.87558],["DNEA","Danea",23.79913,85.65833],["DMBR","Dumri Bihar",23.80739,85.7662],["GMIA","Gumia",23.80265,85.82892],["JAN","Jarangdih",23.76955,85.92881],["PUS","Phusro",23.76749,86.01025],["JNN","Jamuniatand",23.75454,86.19195],["PEH","Pathardih Junction",23.67552,86.43456],["RKJE","Rakhitpur",23.72574,86.49087],["SDBH","Sindri Block Hut",23.69294,86.44709],["SNMY","Sindri Marshalling Yard",23.66703,86.46618],["GHQ","Garhwa",24.1752,83.81322],["MQX","Meralgram",24.19691,83.70963],["NUQ","Nagar Untari",24.28573,83.51416],["RMF","Ramna",24.23975,83.60571],["ARGD","Arigada",23.64346,85.46648],["CNPR","Chainpur",23.72982,85.58293],["RRME","Ranchi Road",23.66599,85.5116],["GSDH","Garsanda Halt",25.14262,86.01131],["KRLR","Karaila Road Jn",24.26108,82.71931],["MHDA","Mahdeiya",24.21004,82.58831],["SGRL","Singrauli",24.20426,82.64274],["MCQ","Mirchadhori",24.29185,82.79341],["WDM","Wyndhamganj",24.26411,83.40161],["TRG","Tarighat",25.57172,83.6021],["ANPR","Anpara",24.21739,82.76617],["BXLL","Billi",24.45338,83.01194],["CPU","Chopan",24.51403,83.02584],["DXN","Duddhinagar",24.20903,83.21679],["JRQ","Jharokhas",24.17962,83.16415],["KDRD","Khuldil Road",24.36837,82.86161],["KRSL","Krishnashilla",24.15503,82.7685],["MWF","Magardaha",24.38875,82.90584],["MXY","Mahuariya",24.22774,83.31052],["OBR","Obra Dam",24.43866,82.97595],["PPKD","Paprakund",24.42109,82.93171],["RNQ","Renukut",24.20356,83.0399],["SKTN","Shakti Nagar",24.1229,82.70473]],"NFR":[["AYU","Abhayapuri Assam",26.3566,90.6417],["JPZ","Jogighopa",26.24154,90.57638],["MZQ","Majgaon Assam",26.4307,90.57414],["ARCL","Arunachal",24.85559,92.74299],["BPG","Badurpur Ghat",24.8729,92.5811],["BXK","Bandarkhal",25.06978,92.80072],["BHZ","Bihara",24.96282,92.68905],["CNE","Chandranathpur",24.98496,92.71666],["DCA","Damchara",25.01266,92.74967],["HLX","Hilara",24.95177,92.62051],["SCA","Salchapra",24.82728,92.67194],["SCL","Silchar",24.83034,92.78679],["SQF","Sukritipur",24.91308,92.58285],["BSI","Basbari",26.18435,89.90035],["DBB","Dhubri",26.02314,89.97795],["GUP","Gauripur",26.07832,89.95206],["GKJ","Golakganj",26.10836,89.83065],["MONJ","Monglajhora",26.25924,89.96331],["MTJR","Moterjhar",26.13397,89.86451],["TPK","Tipkai",26.29535,90.04726],["BTZ","Balimara",27.23687,95.33358],["CHB","Chabua",27.48142,95.17206],["CKW","Chalkhoa",27.46566,94.9592],["DMGN","Dhamalgaon",27.32557,94.85657],["DBRG","Dibrugarh",27.46361,94.93526],["DBRT","Dibrugarh Town",27.47811,94.90197],["DKM","Dikom",27.46423,95.08067],["DJG","Duliajan",27.36771,95.30695],["LHL","Lahoal",27.4525,94.99953],["NHK","Naharkatiya",27.2894,95.32978],["NAM","Namrup",27.19627,95.31364],["JRBM","Jiribam",24.79885,93.12438],["DPRA","Dhup Dhara",25.97978,91.06601],["DDNI","Dudhnoi",26.00146,90.76188],["GLPT","Goalpara Town",26.12654,90.62066],["KRNI","Krishnai",26.07088,90.68257],["PNVT","Pancharatna",26.15887,90.556],["RGJI","Rangjuli",25.98841,90.95596],["BLPR","Badulipar",26.64682,93.87913],["BXP","Barpathar",26.27456,93.89967],["BBGN","Barua Bamungaon",26.66216,93.94469],["BHGN","Bhilgaon",26.35439,93.92612],["CFG","Chakiting",26.56168,94.09565],["CJA","Chongajan",26.06233,93.8181],["FKG","Furkating Jn",26.46565,94.00269],["GLGT","Golaghat",26.50863,93.96119],["JMI","Jamguri",26.38771,93.96045],["KXL","Kamarbandha Ali",26.52956,94.05635],["KUTI","Khumtai",26.6264,93.86427],["NJN","Naojan",26.13131,93.84646],["NMGY","Numaligarh",26.60118,93.86571],["OTN","Oating",26.42981,93.98727],["RNGG","Rangaliting",26.65642,93.91829],["SZR","Sarupathar",26.1956,93.86202],["KTX","Katakhal Jn",24.83436,92.62707],["PNGM","Panchgram",24.86436,92.59832],["BLMR","Bhalukmara",26.68553,94.14371],["CMA","Cinnamara",26.71553,94.16943],["JTTN","Jorhat Town",26.75069,94.21711],["KQY","Kharikatia",26.61592,94.24809],["LH","Lahing",26.7412,94.43715],["MXN","Mariani Jn",26.65244,94.3082],["MOBD","Moabund",26.66857,94.07175],["NCH","Nakachari",26.70813,94.39391],["RWH","Rowriah Sdg",26.72189,94.17244],["SLX","Seleng Hat",26.78344,94.48276],["TTB","Titabar",26.60205,94.19976],["AZA","Azara",26.09934,91.61393],["BRHU","Barahu",26.12043,92.13951],["BOKO","Boko",25.99979,91.21967],["CGON","Chaygaon",26.06407,91.39525],["DGU","Digaru",26.17331,91.97786],["KKET","Kamrup Khetri",26.12718,92.08188],["MRZA","Mirza",26.07275,91.5174],["NNGE","Narangi",26.18296,91.83578],["PNB","Panbari",26.22673,91.95142],["PHI","Panikhaiti",26.21196,91.8757],["TTLA","Tetelia",26.13591,92.00541],["TKC","Thakurkuchi",26.23401,91.92228],["BXJ","Bokajan",26.01843,93.77947],["DLDE","Daldali",25.82022,93.51715],["DPU","Diphu",25.83725,93.43838],["HWX","Habaipur",25.87193,92.98586],["KHKT","Khotkhoti",25.95248,93.75476],["LKG","Lamsakhang",25.79654,93.04685],["LCT","Langcholiet",25.75932,93.30464],["NLN","Nailalung",25.77438,93.38881],["APU","Anipur",24.54574,92.43453],["BPB","Badarpur Jn",24.86518,92.55632],["BRGM","Baraigram Junction",24.68406,92.34411],["BZGT","Bazurghat",24.60759,92.38342],["BXG","Bhanga",24.85735,92.45735],["CHBN","Chandkhira Bagn",24.51585,92.28738],["CGX","Chargola",24.84588,92.41679],["DLCR","Dullabcherra",24.5053,92.47767],["ELL","Eraligu",24.6654,92.33263],["KKGT","Kalkalighat",24.58042,92.29527],["KNBR","Kanaibazar",24.63874,92.32672],["KXJ","Karimganj Junction",24.86072,92.37377],["KTGM","Kayasthagram",24.72117,92.35322],["NLBR","Nilambazar",24.74329,92.36513],["PTKD","Patharkandi",24.60451,92.31911],["PKGM","Phakhoagram",24.64153,92.34244],["RTBR","Ratabari",24.57209,92.41693],["RPB","Rupasibari",24.85534,92.5295],["SPX","Sapatgram",26.33471,90.10956],["AJRE","Aujari",26.14465,92.2668],["DML","Dharamtul",26.18913,92.36716],["DIU","Dhing",26.4531,92.45087],["JID","Jagi Road",26.12611,92.19746],["MBO","Mairabari",26.45084,92.42106],["TGE","Thekeraguri",26.19917,92.40386],["AONI","Amoni",26.44812,92.91961],["BKS","Balikotia",26.46831,92.57044],["BRLF","Bar Langfer S",25.75563,93.22514],["BTDR","Batadrowa Road",26.46694,92.53808],["BEE","Bebejia",26.31019,92.64096],["CPK","Chaparmukh Jn",26.20227,92.51172],["DGX","Dagaon",26.44445,92.61369],["DHRY","Dhalpukhuri",25.98105,92.88063],["DBZ","Dhing Bazar",26.45587,92.48104],["HBN","Haibargaon",26.35564,92.67251],["HJI","Hojai",26.00179,92.85175],["JKB","Jakhalabandha",26.5638,92.99111],["JMK","Jamunamukh",26.10819,92.74131],["JGJN","Jugijan",26.028,92.81771],["JRX","Juriagaon",26.44108,92.64447],["KWM","Kampur",26.1606,92.65779],["LKA","Lanka",25.91443,92.958],["LPN","Laopani",26.20031,92.59599],["LMG","Lumding Jn",25.75004,93.1766],["NGAN","Nagaon",26.35621,92.67253],["PKB","Patharkhola S",25.77893,93.10298],["PUY","Phulaguri",26.27054,92.59278],["PUQ","Puranigudam",26.36319,92.78677],["RAHA","Raha",26.22536,92.52224],["RUP","Rupahigaon",26.41256,92.74227],["SLON","Salona",26.50391,92.99004],["SMGR","Samaguri",26.41626,92.84983],["SCE","Senchoa Junction",26.31161,92.64248],["SHTT","Silghat Town",26.6089,92.92993],["TRBE","Tarabari",26.43629,92.68337],["DJA","Daotuhaja",25.2275,93.16216],["DKE","Dihakho",25.42791,93.12659],["DTC","Ditokcherra",25.09054,92.79872],["HTL","Hatikhali",25.61107,93.09085],["JTG","Jatinga",25.13259,93.00796],["KQI","Kalachand",25.33905,93.13312],["LGT","Langting",25.49759,93.11026],["MXR","Mahur",25.188,93.1263],["MBG","Maibang",25.30497,93.13537],["MYD","Manderdisa",25.70732,93.12311],["MGE","Migrendisa",25.17124,93.06156],["MUPA","Mupa",25.36869,93.12275],["WDA","Wadrengdisa",25.26397,93.17753],["AGI","Amguri",26.8126,94.52401],["BRNR","Baruanagar",27.14395,95.23364],["BOJ","Bhojo",27.0636,95.03241],["BFD","Borhat",27.16426,95.27751],["LXA","Lakswa",27.00464,94.84398],["LPTA","Longpatia",27.07973,95.09534],["MUGN","Mahutgaon",26.96276,94.79288],["MZA","Mezenga S",26.88447,94.67934],["MRHT","Moranhat",27.18298,94.91931],["NMT","Namtiali",26.85159,94.61934],["NZR","Nazira",26.90596,94.72848],["SFR","Safrai",27.02902,94.94288],["SPK","Sapekhati",27.11042,95.16092],["SRTN","Sibsagar Town",26.98997,94.64352],["SLGR","Simaluguri Jn",26.91728,94.75682],["TZTB","Tezpore",26.61778,92.78775],["BGLI","Bargolai",27.28749,95.70355],["BDT","Bordubi Road",27.39918,95.31459],["CGF","Charali",27.44967,95.35095],["DBY","Digboi",27.38348,95.61698],["LEDO","Ledo",27.28843,95.72537],["MJN","Makum Junction",27.48574,95.44096],["MRG","Margherita",27.28931,95.6726],["NTSK","New Tinsukia Jn",27.47975,95.33413],["PNT","Panitola",27.49675,95.24994],["TII","Tingrai",27.46447,95.53514],["TSK","Tinsukia Junction",27.4864,95.35637],["DHNA","Dhachna",25.64647,87.98694],["MHI","Manihari",25.34322,87.61973],["MNS","Manshahi",25.47568,87.58812],["DMV","Dimapur",25.9057,93.72782],["RXR","Rangapahar",25.85497,93.70777],["RXRX","Rangapahar Crs",25.86823,93.71518],["DSR","Dhansiri",25.81084,93.6136],["ABSA","Ambassa",23.93051,91.86078],["JWNR","Jawaharnagar",23.92491,91.89562],["MANU","Manu",23.98819,91.99893],["SKAP","Sk Para",23.97199,91.94712],["TBX","Tilbhum",24.46583,92.24547],["CBZ","Churaibari",24.43362,92.24125],["DMR","Dharmanagar",24.36695,92.16825],["KUGT","Kumarghat",24.15063,92.03483],["NPU","Nadiapur",24.38564,92.20409],["PASG","Panisagar",24.27276,92.14903],["PEC","Pencharthal",24.19622,92.10823],["AGTL","Agartala",23.79242,91.27848],["JRNA","Jirania",23.82737,91.43199],["JGNR","Jogendranagar",23.81216,91.31046],["MGKM","Mungiakami",23.88383,91.71011],["TLMR","Teliamura",23.86125,91.61773],["DJ","Darjeeling",27.03815,88.26333],["GHUM","Ghoom",27.00864,88.25422],["GLMA","Gulma",26.8028,88.40378],["KGN","Kurseong",26.8774,88.277],["MHN","Mahanadi",26.8823,88.31863],["RTG","Rangtong",26.83612,88.34239],["SGUJ","Siliguri Jn",26.7232,88.41366],["SGUT","Siliguru Town",26.7073,88.42961],["SVQ","Sivok",26.88014,88.46874],["SAD","Sonada",26.96034,88.27332],["SN","Sukna",26.79089,88.36349],["TDH","Tindharia",26.85155,88.33285],["DJRZ","To Darjeeling",26.85214,88.33323],["TUNG","Tung",26.9218,88.29481],["APD","Alipur Duar",26.47931,89.52067],["APDC","Alipur Duar Court",26.49926,89.52681],["APDJ","Alipur Duar Jn",26.52328,89.53405],["BRQ","Bagrakot",26.87063,88.58596],["BNQ","Banarhat",26.79789,89.02568],["BNV","Binnaguri",26.74709,89.05239],["CRX","Carron",26.88028,88.9704],["CLD","Chalsa Jn",26.88221,88.79821],["DLO","Dalgaon",26.71538,89.13624],["DDM","Dam Dim",26.85924,88.67133],["GRU","Garopara",26.65744,89.48526],["HOJ","Hamitonganj",26.68891,89.41684],["HSA","Hasimara",26.72689,89.34766],["KCF","Kalchini",26.68751,89.44749],["MDT","Madarihat",26.69455,89.27456],["MJE","Mujnal",26.69333,89.19196],["NKB","Nagrakota",26.88553,88.91758],["NMZ","New Mal Jn",26.87368,88.72484],["ODB","Oodlabari",26.86679,88.62464],["RVK","Raja Bhat Khawa",26.62014,89.52861],["KAU","Kachna",25.63374,88.02464],["ABW","Abutara Halt",26.07078,89.58687],["BXT","Bamanhat",26.07628,89.62798],["BSW","Baneswar",26.3882,89.49447],["VTG","Bhetaguri",26.30297,89.66531],["COB","Cooch Behar",26.30297,89.66531],["DWT","Dewan Hat",26.30297,89.66531],["DHH","Dinhata",26.07078,89.58687],["FLM","Falimari",26.07078,89.58687],["NGTG","New Gitaldaha",26.07078,89.58687],["BMGR","Bamangram",25.62214,88.19128],["BJY","Bangalbaree",25.62645,88.22942],["DLX","Dalimgaon",25.64055,88.3863],["JTK","Jhitkia",25.62613,88.05297],["KAJ","Kaliyaganj",25.6393,88.3304],["RDP","Radhikapur",25.64357,88.44815],["RGJ","Raiganj",25.61913,88.1277]]};
+    const ZONE_STATIONS = {"ALL":[["AYU","Abhayapuri Assam",26.3566,90.6417],["ABS","ABOHAR",30.1393834225,74.19568617739999],["ABW","Abutara Halt",26.07078,89.58687],["ACH","Achalganj",26.444642,80.54541499999999],["AGTL","Agartala",23.79242,91.27848],["AHQ","AHERA HALT",28.926420999999998,77.27862400000001],["AHJU","AHJU",32.02843,76.690156],["AHH","AHMADGARH",30.683642000000003,75.829518],["AILM","AILAM",29.2719947091,77.2915349414],["ATMO","AITHAL",29.8079295893,78.0436230264],["AJTM","AJITGILL MATTA",30.483469,74.863795],["AJL","Ajitwal",30.807611,75.33981800000001],["AYRN","Akshaywat Rai Nagar",25.68877,85.31541],["ALL","ALAL",30.377724999999998,75.72074952000001],["AWL","ALAWALPUR",31.425164,75.642236],["AIH","ALAWALPUR I PUR",29.0477960432,77.27163889890001],["APD","Alipur Duar",26.47931,89.52067],["APDC","Alipur Duar Court",26.49926,89.52681],["APDJ","Alipur Duar Jn",26.52328,89.53405],["UMB","Ambala Cantt",30.3414,76.8264],["ABSA","Ambassa",23.93051,91.86078],["AGI","Amguri",26.8126,94.52401],["ARH","AMHERA",29.26223824,78.28580221],["AMLO","Amlo",23.76889,85.98023],["AMO","Amolwa",27.21116,84.47849],["AONI","Amoni",26.44812,92.91961],["ASR","Amritsar Jn",31.6336,74.8723],["ANT","Anantnag",33.738534244499846,75.10713108815253],["APU","Anipur",24.54574,92.43453],["ANPR","Anpara",24.21739,82.76617],["AO","AONLA",28.296051,79.16915],["ARA","Ara",25.5565,84.663],["ARGD","Arigada",23.64346,85.46648],["ARKA","Arkha",25.867316000000002,81.331277],["ASI","Arseni",27.243104,80.39386],["ARCL","Arunachal",24.85559,92.74299],["AFR","ASAFPUR",28.405553,78.905957],["ASAN","ASAN",29.40129,76.882594],["ASN","Asansol Jn",23.6843,86.9808],["ASE","ASAUDAH",28.73653776,76.85877285],["ABO","ASTHAL BOHAR",28.857765,76.629155],["AWS","Aswani Halt",27.15958,84.05184],["ATT","ATARI",31.594934000000002,74.607241],["ARP","Atrampur",25.572021,81.745663],["AUR","ATRAULI ROAD",28.0971879576,78.2201080066],["ATKS","Atwa Kursath",27.134570267199997,80.2672099268],["ATW","Atwa Muthia Halt",27.273989999999998,80.415479],["AJRE","Aujari",26.14465,92.2668],["AUI","Aurahi",25.82302,87.13505],["AZA","Azara",26.09934,91.61393],["BBA","BABRALA",28.2664932,78.4034137],["BPB","Badarpur Jn",24.86518,92.55632],["BWZ","Baddowal",30.862116999999998,75.742678],["BDBG","Badhai Balamgarh Halt",30.459894,74.460168],["BHB","Badla Ghat",25.55376,86.58714],["BLPR","Badulipar",26.64682,93.87913],["BPG","Badurpur Ghat",24.8729,92.5811],["BUG","Bagaha",27.13004,84.06699],["BBE","Baghi Bardiha",24.95308,85.62333],["BFX","Baghi Ghauspur",25.05195,85.68403],["BPM","BAGPAT ROAD",28.957503,77.272589],["BRQ","Bagrakot",26.87063,88.58596],["BSS","BAHADUR SINGH WALA",30.319025,75.858906],["BGZ","BAHADURGARH",28.700863000000002,76.930886],["BFE","BAHAWAL BASI",30.147265,74.279311],["BJ","BAHJOI",28.401499599999998,78.6315064],["BWX","BAHMAN DIWANA",30.225526,74.849153],["BVW","Bahminiwala",30.548939999999998,74.19313199999999],["BHM","Bahram",31.197575,75.894193],["BJMR","BAIJNATH MANDIR",32.052625660000004,76.65152893999999],["BJPL","BAIJNATH PAPROLA",32.050368999999996,76.632508],["BYP","Baijnathpur",25.90101,86.65377],["BGU","Bairgania",26.73828,85.27333],["BSWA","Baiswara",26.284843000000002,80.83471200000001],["BLA","BAJALTA",32.762368,74.953339],["BKWA","BAKAYANWALA",30.143292,73.98581800000001],["BKS","Balikotia",26.46831,92.57044],["BTZ","Balimara",27.23687,95.33358],["BLDL","BALLE-DA-PIR-LA",32.215731,75.932732],["BMGR","Bamangram",25.62214,88.19128],["BXT","Bamanhat",26.07628,89.62798],["BMHR","BAMANHERI",29.514761999999997,77.70639],["BNQ","Banarhat",26.79789,89.02568],["BAHP","Band Hamirpur",26.32975,80.744382],["BXK","Bandarkhal",25.06978,92.80072],["BSW","Baneswar",26.3882,89.49447],["BXB","Banga",31.177139,75.999562],["BJY","Bangalbaree",25.62645,88.22942],["BGMU","Bangarmau",26.89181589,80.22205951000001],["BNKI","Banmankhi Junction",25.88509,87.19366],["BAOL","BAOLI",29.140457035199997,77.278015354],["MKI","Bapudham Motihari",26.65552,84.90525],["BMKI","Bapudham Motihari",26.65573,84.90529],["BRLF","Bar Langfer S",25.75563,93.22514],["BRDV","Baradev",26.7017793648,80.4119287744],["BRHU","Barahu",26.12043,92.13951],["BRGM","Baraigram Junction",24.68406,92.34411],["BARL","Baral",28.494092,77.80997500000001],["BTU","BARAUT",29.09692,77.273006],["BRZ","BARETA",29.859333900000003,75.69240260000001],["BGLI","Bargolai",27.28749,95.70355],["BAKT","Barhara Kothi",25.77694,87.09632],["BBMN","BARI BRAHMAN",32.63896,74.916171],["BRW","Bariwala",30.532580000000003,74.65895300000001],["BADK","BARKA",29.0725646906,77.2733021582],["BRMX","Barmi",27.489413,80.56082099999999],["BNN","BARNALA",30.370396799999998,75.5492466],["BOF","Barog",30.890852900000002,77.0829696],["BXP","Barpathar",26.27456,93.89967],["BSY","BARSATHI",25.564132999999998,82.473946],["BZO","BARSOLA",29.394379,76.231711],["BBGN","Barua Bamungaon",26.66216,93.94469],["BRNR","Baruanagar",27.14395,95.23364],["BXC","Barwala",29.367534,75.88703100000001],["BYHA","BARYA RAM",25.566931,82.22659200000001],["BRHL","BARYAL HIMACHAL",32.025465000000004,76.100072],["BDXT","BASAI DHANKOT",28.464735,76.983187],["BSI","Basbari",26.18435,89.90035],["BTG","BASHARATGANJ",28.288009,79.2851956],["BSKR","BASI KIRATPUR",29.497228000000003,78.213283],["BTDR","Batadrowa Road",26.46694,92.53808],["BAT","Batala Junction",31.8214816,75.1944316],["BZGT","Bazurghat",24.60759,92.38342],["BEE","Bebejia",26.31019,92.64096],["BGS","Begu Sarai",25.4253,86.13448],["BHHZ","BEHTA HAZIPUR HALT",28.719730000000002,77.304041],["BELA","Bela",24.97843,84.98135],["BEJ","Beniganj",27.299916,80.440599],["BRMO","Bermo",23.7725,85.95589],["BTH","Bettiah",26.80588,84.52296],["BHDR","Bhadri",25.6766583,81.56775470000001],["BSGR","Bhagsar",30.452385,74.40197699999999],["BASN","BHAINSWAN",29.094392,76.680769],["BRU","Bhairoganj",27.15142,84.2424],["BHKL","BHAKRAULI",28.308471,78.474665],["BLMR","Bhalukmara",26.68553,94.14371],["VNN","BHANAUR",25.573159999999998,82.530022],["BHME","Bhandaridah",23.75667,86.0551],["BXG","Bhanga",24.85735,92.45735],["BNGL","BHANGALA",32.0195148161,75.61231335209999],["BNQL","BHANKALA HALT",29.845590837699998,77.4743493237],["BQH","Bhanohad Punjab",30.85173825,75.70970576],["BTKD","BHARATKUND",26.6360965,82.12739309999999],["BRMR","BHARMAR",32.167399,75.954299],["BHRL","BHAROLI JUNCTION",32.27104809,75.61637323000001],["BZ","BHARUR",30.165006839,75.8156104224],["BTIC","BHATINDA CANTT",30.19088,74.954044],["BTI","BHATINDA JN",30.209488,74.932083],["VTG","Bhetaguri",26.30297,89.66531],["BKF","Bhikhna Thori",27.3336,84.61057],["BHGN","Bhilgaon",26.35439,93.92612],["BPRS","BHOGPUR SIRWAL",31.556593699999997,75.6452234],["BOJ","Bhojo",27.0636,95.03241],["BCU","BHUCHCHU",30.209881999999997,75.0951862],["BDHP","BHUDPUR",29.218093878,77.29116829590001],["VPO","BHUPIA MAU",25.875223000000002,81.970286],["BQP","Bighapur",26.3551471,80.6934544],["BEHS","Bihar Sharif",25.20612,85.53907],["BHZ","Bihara",24.96282,92.68905],["BHGJ","Bihariganj",25.7326,86.99265],["BJO","BIJNOR",29.3856298,78.14680469999999],["BWSN","BIJWASAN",28.536700000000003,77.051292],["XBKJ","Bikramganj",25.21891,84.27373],["BZG","Bilga",31.058267,75.66684099999999],["BXLL","Billi",24.45338,83.01194],["BNJL","BINJHOL HALT",29.344605,76.92378099999999],["BNV","Binnaguri",26.74709,89.05239],["BIRL","Biraul",25.93706,86.23373],["BSPH","BISHANPUR HARYANA",29.274012000000003,76.323906],["BTJ","BISHNATHGANJ",25.801897,81.935379],["BXJ","Bokajan",26.01843,93.77947],["BKRO","Bokaro Thermal",23.78515,85.87558],["BOKO","Boko",25.99979,91.21967],["BLND","Bolinna Doaba",31.342859999999998,75.656972],["BDT","Bordubi Road",27.39918,95.31459],["BFD","Borhat",27.16426,95.27751],["BRSQ","BRAR SQUARE",28.613526,77.14079000000001],["BKDE","BUDHAKHERA",29.378719,76.557193],["BDHY","BUDHI",32.440429,75.432931],["BLZ","BUDHLADA",29.9217422,75.5496866],["BDMA","Budhma",25.90277,86.85701],["BFN","Bugana",29.258822195,75.8278150574],["BSC","Bulandshahr",28.3919187,77.8482415],["BHX","BULLUANA",30.217553000000002,74.78304],["BWF","BUTEWALA",31.080357,74.896803],["BXR","Buxar",25.5646,83.9783],["CRX","Carron",26.88028,88.9704],["CHB","Chabua",27.48142,95.17206],["CNPR","Chainpur",23.72982,85.58293],["CJL","CHAJLI",30.042985535099998,75.81228634829999],["CKLA","Chak Banwala",30.423043,74.133437],["CKKN","CHAK KALAN",32.083103,75.623498],["CKA","Chak Pakhhewala",30.434234,74.19716],["CSR","Chak Sikandar",25.67672,85.36525],["CKH","Chakand",24.89014,84.99549],["CKDL","CHAKDAYALA",32.478914,75.304858],["CAA","Chakia",26.41718,85.04636],["CFG","Chakiting",26.56168,94.09565],["CHKB","CHAKKI BANK",32.259653,75.636651],["CKW","Chalkhoa",27.46566,94.9592],["CLD","Chalsa Jn",26.88221,88.79821],["CAMU","Chamua",27.1377,84.40083],["CMMG","CHAMUNDA MARG",32.110941000000004,76.421027],["CNKP","CHANAKYAPURI",28.591905,77.172004],["CBX","CHAND BHAN",30.445148,74.88002100000001],["CH","CHANDAUSI JN",28.458626000000002,78.780268],["CNDM","Chandi Mandir",30.727071000000002,76.88683900000001],["CDG","CHANDIGARH",30.7019773,76.82208],["CHBN","Chandkhira Bagn",24.51585,92.28738],["CPS","CHANDPUR SIAU HALT",29.13201,78.27585499999999],["CNE","Chandranathpur",24.98496,92.71666],["CXA","Chandsara",28.876213999999997,77.725745],["CAI","Chanpatia",26.94163,84.53064],["CPK","Chaparmukh Jn",26.20227,92.51172],["CGF","Charali",27.44967,95.35095],["CWN","Charawan",30.501186999999998,74.578082],["CGX","Chargola",24.84588,92.41679],["CRQ","Charpokhari Halt",25.36152,84.4876],["CTHT","Chatar Halt",24.84214,85.49537],["CKM","Chauki Man",30.814885999999998,75.56567299999999],["CTZ","CHAUNTRA BHATERH",32.005534999999995,76.74671000000001],["CHBR","CHAURE BAZAR",26.469531,82.118735],["CGON","Chaygaon",26.06407,91.39525],["CHNR","CHHAN ARORIAN",32.46131096,75.35904533],["CHWT","Chhaprawat",28.541970328,77.79989095580001],["CIA","CHHEHARTA",31.621878000000002,74.794278],["CHN","Chhina",31.902255,75.271993],["CTW","Chhintanwala",30.365958000000003,76.014229],["CGH","CHOLANG",31.617259999999998,75.639894],["CJA","Chongajan",26.06233,93.8181],["CPU","Chopan",24.51403,83.02584],["CBZ","Churaibari",24.43362,92.24125],["CMA","Cinnamara",26.71553,94.16943],["COB","Cooch Behar",26.30297,89.66531],["DAVJ","D.A.V.C.H. JALANDHAR",31.346977000000003,75.56132],["DUB","DABTARA",28.368424,78.991164],["DGX","Dagaon",26.44445,92.61369],["DAU","Dagru",30.834858,75.047442],["DLDE","Daldali",25.82022,93.51715],["DLO","Dalgaon",26.71538,89.13624],["DLX","Dalimgaon",25.64055,88.3863],["DMW","Dalmau Junction",26.075249999999997,81.05365],["DDM","Dam Dim",26.85924,88.67133],["DCA","Damchara",25.01266,92.74967],["DNR","Danapur",25.6179,85.046],["DPL","Danauli Phlwria",25.42047,86.24941],["DNEA","Danea",23.79913,85.65833],["DJA","Daotuhaja",25.2275,93.16216],["DHPR","DAPPAR",30.5176409515,76.8075098584],["DJ","Darjeeling",27.03815,88.26333],["DYP","Daryapur",26.182799,81.248588],["DZA","DASUYA",31.80853,75.657932],["DTW","DATEWAS",29.893255,75.616682],["DULP","Daulatpur Haryana",29.452122999999997,75.88859],["DOC","Daun Kalan",30.3792190643,76.4585689563],["DRLA","DAURALA",29.114015000000002,77.70616000000001],["DMH","Dauram Madhepura",25.90851,86.78264],["DBSI","DAYA BASTI",28.667329000000002,77.17138999999999],["DDN","DEHRADUN",30.3140377,78.0336011],["DEC","DELHI CANTT",28.613534,77.116577],["DKZ","DELHI KISHANGANJ",28.664731999999997,77.201256],["DSJ","DELHI SAFDARJUNG",28.582121,77.186969],["DEE","DELHI SARAI ROHILLA",28.662992,77.187106],["DSA","DELHI SHAHDARA",28.673098,77.293154],["DBD","DEOBAND",29.680031500000002,77.67087339999999],["DES","Desari",25.66836,85.40877],["DWT","Dewan Hat",26.30297,89.66531],["DBN","Dhablan",30.3379133215,76.276917865],["DHNA","Dhachna",25.64647,87.98694],["DHRY","Dhalpukhuri",25.98105,92.88063],["DMGN","Dhamalgaon",27.32557,94.85657],["DHT","Dhamara Ghat",25.59082,86.59952],["DTN","DHAMTAN SAHIB",29.688827,76.004006],["DN","DHANARI",28.3284610746,78.50959573360001],["DHN","Dhanbad Jn",23.7957,86.4278],["DAG","Dhang",26.7174,85.3533],["DSR","Dhansiri",25.81084,93.6136],["DNX","Dhansu",29.211731,75.801658],["DMPR","DHARAMPUR",28.150306,78.265728],["DMP","Dharampur Himachal",30.900491,77.023914],["DML","Dharamtul",26.18913,92.36716],["DHW","Dhariwal",31.949113,75.32156499999999],["DMR","Dharmanagar",24.36695,92.16825],["DHY","DHARODI",29.6399235976,76.0559746887],["DDK","Dhindsa",30.895838,74.738503],["DIU","Dhing",26.4531,92.45087],["DBZ","Dhing Bazar",26.45587,92.48104],["DHRJ","DHIRGANJ",25.745642,81.924339],["DRE","DHOGRI",31.40278,75.635791],["DBB","Dhubri",26.02314,89.97795],["DKT","DHULKOT",30.395686,76.78753499999999],["DPRA","Dhup Dhara",25.97978,91.06601],["DHRN","DHURANA",29.253606,76.803295],["DUI","DHURI JN",30.372740999999998,75.86660300000001],["DIB","DIBAI",28.19378,78.303084],["DBRG","Dibrugarh",27.46361,94.93526],["DBRT","Dibrugarh Town",27.47811,94.90197],["DGU","Digaru",26.17331,91.97786],["DBY","Digboi",27.38348,95.61698],["DKE","Dihakho",25.42791,93.12659],["DKM","Dikom",27.46423,95.08067],["DMV","Dimapur",25.9057,93.72782],["DNN","Dina Nagar",32.134789,75.467351],["DHH","Dinhata",26.07078,89.58687],["DPU","Diphu",25.83725,93.43838],["DTC","Ditokcherra",25.09054,92.79872],["DODH","Dodh",30.841607,74.52193700000001],["DWO","DOIWALA",30.175451000000002,78.12218],["DXN","Duddhinagar",24.20903,83.21679],["DDNI","Dudhnoi",26.00146,90.76188],["DDY","DUDWINDI",31.237553,75.258143],["DXH","DUHAI",28.730283,77.480363],["DJG","Duliajan",27.36771,95.30695],["DLCR","Dullabcherra",24.5053,92.47767],["DUMR","Dumra",26.57699,85.53364],["DMBR","Dumri Bihar",23.80739,85.7662],["DWJ","DWARKAGANJ",26.316418,82.109076],["EKR","Ekangarsarai",25.22248,85.23226],["EKH","Eksari Halt",25.13497,85.88932],["ELL","Eraligu",24.6654,92.33263],["FAP","FAKHARPUR HALT",28.846965,77.293521],["FLM","Falimari",26.07078,89.58687],["FSR","FAQARSAR",30.189431000000003,74.57257200000001],["FRH","Farhatnagar",27.081164,80.143212],["FRD","FARHEDI",28.711716968,78.7937161591],["FDK","FARIDKOT",30.682857,74.76137999999999],["FN","Farukhnagar",28.467066,76.828486],["FTC","Fatehpur Chursi",26.843511,80.26179],["FTH","FATUHI",30.056984,73.871319],["FKA","Fazilka",30.408641,74.02541699999999],["PHS","Ferozeshah",30.887454,74.78411],["FZR","FIROZPUR CANT",30.942486,74.61843900000001],["FZP","Firozpur City",30.962007,74.600792],["FNO","Fungo Halt",25.61873,86.60448],["FKG","Furkating Jn",26.46565,94.00269],["GNZ","Gahndran Halt",31.117935,75.424279],["GAJU","Gaju Halt",27.204231,80.37297299999999],["GJW","Gajuwala",29.585509000000002,75.871735],["GJUT","GANGSAR JAITU",30.445082000000003,74.87951100000001],["GJMB","Ganjmuradabad",26.987889000000003,80.177008],["GEB","Garh Baruari",26.01935,86.6056],["GARA","Garha",26.42629,85.52097],["GQN","Garhani",25.41189,84.56962],["GHH","GARHI HARSARU",28.43755,76.929697],["GRMR","Garhi Manikpur",25.786329,81.40315299999999],["GNK","Garhnokha",25.09724,84.12284],["GRPA","Garhpura",25.65472,86.20904],["GSR","Garhshankar",31.21799,76.14241700000001],["GHQ","Garhwa",24.1752,83.81322],["GSB","GARNA SAHIB",31.7805618081,75.65349208250001],["GRU","Garopara",26.65744,89.48526],["GSDH","Garsanda Halt",25.14262,86.01131],["GNTR","Gauntra Halt",27.134445803800002,80.21785643429999],["GUP","Gauripur",26.07832,89.95206],["GAH","Gawnaha",27.26984,84.52018],["GAYA","Gaya Jn",24.8,84.9983],["GXG","Geong",29.8223584375,76.466397041],["GHG","GHAGGHAR",30.6111449411,76.84804777400001],["GHGL","GHAGWAL",32.504286,75.213604],["GSO","GHASO",29.531288,76.14336899999999],["GSGJ","Ghausganj",27.135126874500003,80.2918266571],["GHE","GHEVRA",28.691982000000003,76.99853599999999],["GILA","GHIALA",32.151615,75.64393899999999],["GGH","Ghogardiha",26.28277,86.4685],["GHUM","Ghoom",27.00864,88.25422],["GHRI","Ghori Halt",27.373959,80.503293],["GUNS","GHUNAS",30.320113000000003,75.420592],["GZS","GIANI ZAIL SINGH SANDHWAN",30.613851,74.801905],["GOD","GIDARPINDI",31.152633,75.12451399999999],["GDB","GIDDARBAHA",30.201319,74.663342],["GILL","GILL",30.840521000000003,75.848169],["GLPT","Goalpara Town",26.12654,90.62066],["GDHA","GODHA",28.005897,78.141225],["GHNA","GOHANA",29.140297,76.68937799999999],["GKA","Gokhula",27.06981,84.53976],["GLGT","Golaghat",26.50863,93.96119],["GKJ","Golakganj",26.10836,89.83065],["GHA","GOLEHWALA",30.789872,74.70440599999999],["GNA","GONEANA",30.318715,74.90948],["GKP","Gorakhpur Jn",26.7499,83.369],["GTRA","GOTRA HALT",28.807889,77.30096],["GGKR","GOVINDGARH KHOKHAR",29.992439273899997,75.80832813660001],["GLBN","GUJRAN BALWA",29.4068014069,77.301364624],["GLH","Gulaothi",28.582962,77.801799],["GUH","GULDHAR",28.703751999999998,77.455792],["GULR","GULER",32.004278,76.151266],["GLMA","Gulma",26.8028,88.40378],["GMIA","Gumia",23.80265,85.82892],["GMM","Gumman",30.842438,76.97194],["GTQ","Gumtali Halt",31.065852,75.636453],["GTF","GUMTHAL",28.484002,78.757645],["GSP","Gurdaspur",32.044111,75.420769],["GGN","GURGAON",28.489165,77.010739],["GRN","GURNAY",29.874366636999998,75.80467660219999],["GRZ","Gurthuri",29.648169000000003,76.177379],["GHS","Guru Harsahai",30.715001,74.399987],["GHY","Guwahati",26.1822,91.7513],["HWX","Habaipur",25.87193,92.98586],["HYA","HADIAYA",30.337054,75.477006],["HZR","Hafizpur",28.671653,77.785833],["HBN","Haibargaon",26.35564,92.67251],["HLDR","HALDAUR",29.290081553100002,78.275060462],["HOJ","Hamitonganj",26.68891,89.41684],["HW","HARIDWAR JN",29.947787,78.15489899999999],["HIR","Harinagar",27.15665,84.32451],["HRT","Harnaut",25.37176,85.54072],["HBP","Harpar Bochaha",25.60344,85.75716],["HRNG","Harpur Nag Halt",26.38642,85.07714],["HRW","HARRAWALA",30.260892,78.097705],["HRDR","HARSAR DEHRI",32.104872,76.03849100000001],["HSB","Hasanbazar Halt",25.26658,84.3493],["HSA","Hasimara",26.72689,89.34766],["HTL","Hatikhali",25.61107,93.09085],["HZN","Hazrat Nagar Halt",28.633331000000002,78.665909],["HLX","Hilara",24.95177,92.62051],["HIL","Hilsa",25.31735,85.27708],["HMI","HIMMATANA",30.458736,75.867119],["HMQ","HIMMATPURA",29.750497,75.860597],["HIND","HIND",29.530388830099998,77.3634743811],["HMK","HINDUMALKOTE",30.147102999999998,73.925834],["HRNR","HIRA NAGAR",32.487007000000006,75.268733],["HJI","Hojai",26.00179,92.85175],["HSX","Hoshiarpur",31.5240737,75.9055848],["HWH","Howrah Jn",22.5835,88.3427],["HSQ","HUSAINPUR",31.301125,75.320851],["IKK","IKKAR",29.891989,78.099997],["IHP","INCHHAPURI",28.319499,76.7189807],["IDM","Indemau",26.318344,80.767021],["DLPI","INDRAPURI",28.628342466499998,77.14358825779999],["IPR","Islampur",25.13858,85.2173],["ISM","ISMAILA HARYANA",28.796977000000002,76.74656300000001],["IRA","ISRANA",29.291379,76.85285999999999],["JID","Jagi Road",26.12611,92.19746],["JGN","Jagraon",30.801197,75.47275900000001],["JJT","JAI JAI WANTI",29.16948,76.36926500000001],["JJJ","Jaijon Doaba",31.349656,76.134971],["JHL","JAKHAL JN",29.8018131127,75.8245009833],["JKB","Jakhalabandha",26.5638,92.99111],["JK","Jakolari",32.218706,75.545676],["JBD","Jalalabad",30.60775,74.268446],["JUC","Jalandhar City",31.3249,75.5805],["JMI","Jamguri",26.38771,93.96045],["JAT","JAMMU TAWI",32.706975,74.880117],["JMK","Jamunamukh",26.10819,92.74131],["JNN","Jamuniatand",23.75454,86.19195],["JNKR","Janakinagar",25.8816,87.11695],["JAN","Jarangdih",23.76955,85.92881],["JDW","JARAUDA NARA",29.42673,77.705438],["JUA","JARAUNA",25.557129999999997,82.399136],["JRJ","JARGAON",28.560472,78.768653],["JSKA","JATAULA SAMPHKA",28.372602,76.799492],["JTG","Jatinga",25.13259,93.00796],["JNU","JAUNPUR JN",25.762849,82.69969599999999],["JWNR","Jawaharnagar",23.92491,91.89562],["JWLS","JAWAN WALA SHEHAR",32.14165,76.003772],["JMKR","JAWLMUKHI ROAD",32.015744000000005,76.226427],["JHD","Jehanabad",25.22471,84.98996],["JHDC","Jehanabad Court",25.20114,84.98416],["JHK","JETHUKE",30.288215,75.318381],["JBW","Jhabelwali",30.510447,74.602033],["JAJ","Jhajha",24.7646,86.3706],["JRQ","Jharokhas",24.17962,83.16415],["JHWR","Jhawar",32.002349,75.377777],["JTK","Jhitkia",25.62613,88.05297],["JTH","Jhoktahal Singh",30.80909,74.495544],["JCY","JIND CITY",29.309693,76.317477],["JIND","JIND JN",29.328875999999998,76.28961699999999],["JRNA","Jirania",23.82737,91.43199],["JRBM","Jiribam",24.79885,93.12438],["JWN","Jiwa Arain",30.673761,74.355654],["JDR","Jiwdhara",26.58172,84.90687],["JGNR","Jogendranagar",23.81216,91.31046],["JPZ","Jogighopa",26.24154,90.57638],["JDNX","JOGINDER NAGAR",31.988433,76.788887],["JGW","JOGIWALA",31.093842,75.067432],["JTTN","Jorhat Town",26.75069,94.21711],["JGJN","Jugijan",26.028,92.81771],["JNA","JULANA",29.120124,76.396508],["JRX","Juriagaon",26.44108,92.64447],["JTO","Jutogh",31.100734,77.122043],["JWP","JWALAPUR",29.928457,78.120775],["KAU","Kachna",25.63374,88.02464],["KAGR","KAGANGARH",29.839460000000003,75.739115],["KALI","Kaili",28.785394,77.75277],["KLE","Kaithal",29.792735,76.397796],["KJTW","KAJGAON TERHWAN",25.685669,82.70545000000001],["KKRL","Kakrala",30.367614999999997,76.074534],["KKL","KALA BAKRA",31.4751812122,75.63034779659999],["KQI","Kalachand",25.33905,93.13312],["KIY","Kalayat",29.679483800099998,76.2281810498],["KCF","Kalchini",26.68751,89.44749],["KAJ","Kaliyaganj",25.6393,88.3304],["KLK","Kalka",30.837667,76.931759],["KKGT","Kalkalighat",24.58042,92.29527],["KLWN","KALWAN",29.701333,75.952638],["KXL","Kamarbandha Ali",26.52956,94.05635],["KWM","Kampur",26.1606,92.65779],["KKET","Kamrup Khetri",26.12718,92.08188],["KNBR","Kanaibazar",24.63874,92.32672],["KDZ","Kandaghat",30.965544,77.106996],["KQL","KANDHLA",29.324701,77.293239],["KNDI","KANDRORI",32.184403,75.668807],["KAWL","KANDWAL HALT",32.282959,75.76982299999999],["KGKD","Kang Khurd",31.126338,75.213236],["KGRA","KANGRA",32.085157,76.26256500000001],["KGMR","KANGRA MANDIR",32.09448999999999,76.276521],["KANO","Kanoh",30.992082999999997,77.11800600000001],["CNB","Kanpur Central",26.4546,80.351],["QSR","KANSRAO",30.0785698608,78.1417954028],["KTI","Kanti",26.19894,85.28509],["KVC","Kaparpura",26.17989,85.30923],["KXH","KAPURTHALA",31.366846,75.38272400000001],["RCF","KAPURTHALA RAIL COACH FACTORY",31.326976000000002,75.34282],["KRLR","Karaila Road Jn",24.26108,82.71931],["KHV","KARAINTHI",29.0138203113,76.4817815491],["KEG","KARENGI",28.346844,79.041353],["KYY","Kariha",31.146278,76.068043],["KXJ","Karimganj Junction",24.86072,92.37377],["KRJR","Karjara",24.8083,85.15184],["KSDE","KARSINDHU",29.392008,76.731866],["KKNH","Karukhirharnagar Halt",25.89117,86.61649],["KSC","Kashi Chak",25.0708,85.71875],["KSMB","Kastla Kasmabad",25.11494,85.79836],["KBU","KASU BEGU",30.856795,74.671641],["KTX","Katakhal Jn",24.83436,92.62707],["KZW","KATAR SINGHWALA",30.154130000000002,75.01084399999999],["KEJ","Kathleeghat",31.021478000000002,77.103224],["KTHU","KATHUA",32.397897,75.551922],["KNG","Kathunangal",31.7287,75.015194],["KLI","Kauli",30.418387999999997,76.51987899999999],["KLSX","Kaulseri",30.369503,75.941435],["KTGM","Kayasthagram",24.72117,92.35322],["KIQ","Khai Phemeki",30.901616999999998,74.55121799999999],["KADH","Khairadih Halt",25.03505,84.05472],["KJA","KHAJURHAT",26.525308,82.126813],["KIP","KHALILPUR",28.274856,76.67836199999999],["KZI","KHANDRAWALI",29.382584655000002,77.2938848779],["KRHR","Kharar",30.726293624427043,76.6360420268029],["KRZ","KHARAWAR",28.83154,76.681044],["KJLU","KHARI JHALU",29.331864,78.21890400000001],["KQY","Kharikatia",26.61592,94.24809],["KXK","Kharkhauda",28.833444999999998,77.73904300000001],["KPB","Kharpokhra",27.14257,84.15269],["KSA","KHASA",31.610411,74.714584],["KAT","KHATAULI",29.273712,77.736988],["KHHJ","Khatkar Kalan",31.166967,76.02555000000001],["KEX","KHEKRA",28.871499999999997,77.288916],["KS","KHETA SARAI",25.965774583199998,82.6886636169],["KWJ","KHOJEWALA",31.359247,75.47495599999999],["KHKT","Khotkhoti",25.95248,93.75476],["KZX","KHUDDA KORALA",31.729693,75.647484],["KDRD","Khuldil Road",24.36837,82.86161],["KUTI","Khumtai",26.6264,93.86427],["KDF","KHUNDAUR",26.020077,82.01505399999999],["KUPR","Khurdpur",31.424854,75.72317],["KJY","Khurja City",28.252454,77.84116100000001],["KHTN","Khutauna",26.49436,86.39741],["QRP","KILA RAIPUR",30.759177,75.82748600000001],["KZH","KILA ZAFARGARH",29.0805810005,76.4289531995],["KLWL","KILANWALI PUNJAB",30.137221,74.11242],["KIU","KINANA",29.227482,76.336659],["KRTN","KIRTI NAGAR",28.6469294838,77.145074025],["KIUL","Kiul Jn",25.1743,86.0991],["KRSW","Kohar Singhwala",30.76024,74.44582399999999],["KFA","Koparia",25.66104,86.59816],["KPLR","KOPARLAHAR",32.05191,76.25044299999999],["KURO","Korari",26.48788,80.529002],["KTF","KOT FATTEH",30.120715999999998,75.087931],["KKP","KOT KAPURA",30.578495999999998,74.818173],["KTW","KOTDWARA",29.742927896,78.52116372309999],["KTPK","KOTHA PAKKI",30.143767,73.966186],["KOTI","Koti",30.852821,76.994519],["KTKL","KOTLI KALAN",30.0411022365,75.297550556],["KRNI","Krishnai",26.07088,90.68257],["KRSL","Krishnashilla",24.15503,82.7685],["KZS","KUAKHERA HALT",28.546470999999997,78.76651700000001],["KUDN","Kudni",29.777708816700002,75.8447011951],["KASH","Kulthamabdullashah Halt",31.203335000000003,75.848386],["KUMB","Kumarbagh",26.87452,84.51158],["KUGT","Kumarghat",24.15063,92.03483],["KMTI","Kumarhatti",30.889186,77.05598099999999],["KWMD","KUMBHAWAS MUNDA",28.255391,76.660871],["KHNM","Kunda Harnamganj",25.714175,81.509547],["KD","KUNDARKHI",28.680444428799998,78.7880650638],["KUP","KUP",30.6007316295,75.852845957],["KBE","KUREBHAR",26.409469,82.111598],["KGN","Kurseong",26.8774,88.277],["LMN","Lachhmanpur",26.050472,81.25726300000001],["LDK","Ladhuka",30.49849,74.119614],["LH","Lahing",26.7412,94.43715],["LHL","Lahoal",27.4525,94.99953],["LPNR","LAJPAT NAGAR",28.57927,77.244136],["LKW","Lakhewali",30.447834,74.341781],["LKN","Lakhminia",25.42607,86.30927],["LAK","Lakho",25.41636,86.205],["LXA","Lakswa",27.00464,94.84398],["LLJ","LalGanj",26.172392000000002,80.973175],["LGO","LalgopalGanj",25.642195,81.630185],["LLP","Lalitgram",26.35666,87.01227],["LLU","LALRU",30.479756,76.7941],["LKG","Lamsakhang",25.79654,93.04685],["LCT","Langcholiet",25.75932,93.30464],["LGT","Langting",25.49759,93.11026],["LKA","Lanka",25.91443,92.958],["LPN","Laopani",26.20031,92.59599],["LKQ","Laukaha Bazar",26.5432,86.46301],["LEDO","Ledo",27.28843,95.72537],["LHA","LEHRA GAGA",29.937832,75.810079],["LHM","LEHRA MUHABBAT",30.236037,75.162817],["LDCY","LODI COLONY",28.579455000000003,77.216548],["LNK","LOHIAN KHAS JN",31.165462,75.196445],["LNO","Lohna Road",26.22088,86.22906],["LPTA","Longpatia",27.07973,95.09534],["LKO","Lucknow NR",26.8321,80.9206],["LDH","Ludhiana Jn",30.9073,75.8662],["LMG","Lumding Jn",25.75004,93.1766],["LNS","LUNSU HALT",32.018944,76.1797],["MCV","MACHARYA",28.772575,78.80370199999999],["MDT","Madarihat",26.69455,89.27456],["MAH","Madhoganj",27.117963000000003,80.135457],["MDPB","MADHOPUR PUNJAB",32.359168000000004,75.594728],["MLDE","MADLAUDA",29.399824,76.809711],["MWF","Magardaha",24.38875,82.90584],["MFM","MAHALAM",31.018428,74.706748],["MHN","Mahanadi",26.8823,88.31863],["MHDA","Mahdeiya",24.21004,82.58831],["MSSD","Maheshari Sandhuan",30.848579,74.992929],["MGWN","MAHGAWAN HALT",25.817255999999997,82.69625099999999],["MGWD","Mahngarwal Doaba",31.325405,76.088969],["MHRL","Mahrail",26.29408,86.28478],["MXY","Mahuariya",24.22774,83.31052],["MXR","Mahur",25.188,93.1263],["MUGN","Mahutgaon",26.96276,94.79288],["MHL","Mahwal",26.30186,85.12631],["MBG","Maibang",25.30497,93.13537],["MBO","Mairabari",26.45084,92.42106],["MASK","MAISAR KHANA",30.099805,75.13917000000001],["MJHL","MAJADA HALT",28.461762,78.74320900000001],["MZQ","Majgaon Assam",26.4307,90.57414],["MNHL","MAJHAIRAN HIMACHAL",32.046378,76.60279299999999],["MJL","Majhowlia",26.80277,84.61914],["MDE","Makhdumpur Gaya",25.07713,84.97911],["MKHI","Makhi",26.661427,80.46113700000001],["MXH","MAKHU",31.105935,74.983505],["MKLI","MAKRAULI",28.946971,76.62755],["MJN","Makum Junction",27.48574,95.44096],["MET","MALERKOTLA",30.529403,75.87169200000001],["MEQ","MALETHU KANAK",26.60377,82.124891],["MWX","MALLANWALA KHAS",31.0470049078,74.8134271344],["MLW","Mallanwan",27.0362379616,80.1583349207],["MOT","MALOUT",30.184671,74.49550799999999],["MQS","Malsian Shahkot",31.110293,75.354756],["MXP","Malupota",31.184014,75.965393],["MOM","Maman",28.330372,77.86108700000001],["MNZ","MANANI",29.884915,77.498609],["MYD","Manderdisa",25.70732,93.12311],["MYE","Mandhali",31.204703000000002,75.831855],["MNDR","MANDI DHANAURA",28.953119,78.26149799999999],["MGLP","MANGOLPURI",28.6832457826,77.0905744531],["MANI","Mani Halt",25.17399,84.23127],["MGI","Manigachi",26.21372,86.1466],["MHI","Manihari",25.34322,87.61973],["MNKN","MANIKALAN HALT",25.917549,82.691157],["MNJR","Manjhlepur",25.994578,81.178625],["MZW","Manjhwe",24.81429,85.30663],["MSZ","MANSA",29.989694999999998,75.402584],["MNS","Manshahi",25.47568,87.58812],["MSP","MANSURPUR",29.355377,77.719182],["MANU","Manu",23.98819,91.99893],["MNWL","MANWAL",32.769105,75.13222499999999],["MRJD","Marajdwa",27.04305,84.60192],["MRG","Margherita",27.28931,95.6726],["MAY","MARIAHU",25.597006,82.598166],["MXN","Mariani Jn",26.65244,94.3082],["MSDH","Masnadih",26.95811,84.83261],["MSOD","MASODHA",26.709217000000002,82.12533900000001],["MEM","MAU AIMMA",25.698324,81.91377],["MAUR","MAUR",30.062745999999997,75.22772],["MUT","MEERUT CANT",29.015997000000002,77.686937],["MTC","MEERUT CITY",28.977610000000002,77.675106],["MGRP","MEGH RAJ PURA",32.079397,76.07141899999999],["MNO","Mehnar Road",25.65431,85.50448],["MAI","Mehsi",26.3549,85.09632],["MQX","Meralgram",24.19691,83.70963],["MEE","Methai",25.90701,86.72459],["MZA","Mezenga S",26.88447,94.67934],["MGE","Migrendisa",25.17124,93.06156],["MIH","MIHRAWAN",25.871178,82.694333],["MCQ","Mirchadhori",24.29185,82.79341],["MRTL","MIRTHAL",32.112895,75.608482],["MRZA","Mirza",26.07275,91.5174],["MSTH","Misrikh Tirath",27.422483999999997,80.530303],["MOBD","Moabund",26.66857,94.07175],["MG","Modelgram",30.891527,75.83618299999999],["MDNR","MODINAGAR",28.827907,77.571716],["MOGA","Moga",30.817296,75.16846699999999],["MOPR","MOHANPURA",29.992445,73.845031],["MOG","Mohiuddinnagar",25.6063,85.70332],["MUZ","MOHIUDDINPUR",28.885405000000002,77.621531],["MKA","Mokama Jn",25.4006,85.919],["MONJ","Monglajhora",26.25924,89.96331],["MRHT","Moranhat",27.18298,94.91931],["MTJR","Moterjhar",26.13397,89.86451],["MOTC","MOTICHUR",29.981150000000003,78.177678],["MTR","Motipur",26.25704,85.1682],["MJE","Mujnal",26.69333,89.19196],["MEX","MUKERIAN",31.941873,75.61183799999999],["MKS","Muktsar",30.47821,74.514271],["MLKH","Mulewal Khaihra",31.102966,75.29969399999999],["MLX","Mullanpur",30.83811,75.66501600000001],["MQC","MUNDKA",28.6884911989,77.0285688654],["MDLA","MUNDLANA",29.212025,76.757452],["MGKM","Mungiakami",23.88383,91.71011],["MUPA","Mupa",25.36869,93.12275],["MUD","MURADNAGAR",28.759017,77.506774],["MRIJ","Murliganj",25.88851,87.00045],["MOZ","MUZAFFARNAGAR",29.468689,77.707807],["NBA","Nabha",30.363819,76.14639600000001],["NDU","Nadauj",25.29654,85.01734],["NPU","Nadiapur",24.38564,92.20409],["NDW","Nadwan",25.39669,85.06567],["NGAN","Nagaon",26.35621,92.67253],["NUQ","Nagar Untari",24.28573,83.51416],["NKB","Nagrakota",26.88553,88.91758],["NGRT","NAGROTA",32.108728,76.38879399999999],["NGRS","NAGROTA SURIYAM",32.051899,76.09101],["NHK","Naharkatiya",27.2894,95.32978],["NLN","Nailalung",25.77438,93.38881],["NM","Naimisharanya",27.355137,80.484435],["NCH","Nakachari",26.70813,94.39391],["NRO","Nakodar Junction",31.111697,75.47560800000001],["NLD","Nalanda",25.12236,85.46277],["NAM","Namrup",27.19627,95.31364],["NMT","Namtiali",26.85159,94.61934],["NNKR","Nanaksar",30.803353,75.419984],["NNX","NANAUTA",29.712202,77.442397],["NNNL","Nandani Lagunia",25.62541,85.63138],["NDBT","NANDPUR BHATAULI",32.013177,76.115499],["NGL","NANGAL",29.832554,77.62227],["NNO","NANGLOI",28.686261000000002,77.05696599999999],["NJN","Naojan",26.13131,93.84646],["NRVR","NARAINA VIHAR",28.6376790996,77.1415966599],["NNGE","Narangi",26.18296,91.83578],["NPX","NARINDARPURA",29.951767,75.476271],["NRV","Nariyar",26.24038,85.21764],["NKE","Narkatiaganj Jn",27.10504,84.46404],["NRW","NARWANA JN",29.588632,76.109286],["NAS","Nasrala",31.497981000000003,75.84640800000001],["NLH","NAULTHA",29.318787999999998,76.889707],["NWD","Nawadih",24.88676,85.54865],["NSS","Nawanshahr Doaba Junction",31.1213,76.108571],["NNGL","Naya Nangal",31.378961,76.35421099999999],["NZR","Nazira",26.90596,94.72848],["NDLS","New Delhi",28.6429,77.2191],["GZN","NEW GHAZIABAD",28.674404,77.43800800000001],["NGTG","New Gitaldaha",26.07078,89.58687],["NJP","New Jalpaiguri",26.6807,88.443],["NMZ","New Mal Jn",26.87368,88.72484],["NTSK","New Tinsukia Jn",27.47975,95.33413],["NYM","Neyamatpur",24.93721,84.98834],["NHF","Nihasta Halt",26.212312999999998,80.92503500000001],["NLBR","Nilambazar",24.74329,92.36513],["NMA","Nirmali",26.30532,86.57462],["NSU","NISUI",28.290931,79.236446],["NOLI","NOLI",28.746571,77.31077099999999],["NMGY","Numaligarh",26.60118,93.86571],["NRM","Nurmahal",31.081588999999997,75.601431],["NRNR","Nurnagar",28.915414000000002,77.71298900000001],["NUPR","NURPUR ROAD",32.281043,75.852903],["NTG","NURSRATABAD KHARKHAR",28.775277,77.307785],["OTN","Oating",26.42981,93.98727],["OBR","Obra Dam",24.43866,82.97595],["DLI","OLD DELHI",28.661815999999998,77.228356],["ODB","Oodlabari",26.86679,88.62464],["ORKI","ORKI",30.091597,73.891318],["PQY","PABLI KHAS",29.05601,77.698335],["PBJM","Pabnawa Jasmahinder Halt",29.895695706599998,76.6527179736],["PMI","Paimar",24.80693,85.11241],["PJA","PAJIAN",31.264295,75.288498],["PKK","PAKKI",30.164759,74.35550400000001],["PM","PALAM",28.585656,77.09295],["PLMX","PALAMPUR HIMACHAL",32.069052,76.54001000000001],["PNB","Panbari",26.22673,91.95142],["PHRH","PANCH RUKHI",32.056252,76.564492],["PNVT","Pancharatna",26.15887,90.556],["PGC","Panchgachia",25.96929,86.59822],["PNGM","Panchgram",24.86436,92.59832],["PPDE","PANDU PINDARA",29.307976,76.37130800000001],["PHI","Panikhaiti",26.21196,91.8757],["PASG","Panisagar",24.27276,92.14903],["PNT","Panitola",27.49675,95.24994],["PJK","PANJ KOSI",30.137676000000003,74.057408],["PPKD","Paprakund",24.42109,82.93171],["PMH","Parao Mahna",30.811762,75.272772],["PQN","Pariawan Kalakankar Road",25.825794000000002,81.368601],["PMYA","Parminiya Halt",25.82656,86.59504],["PMQ","Parna Nand",32.169809,75.49578699999999],["PRAR","PAROR",32.08098,76.460155],["PRBZ","Parsa Bazar",25.55002,85.11888],["PPB","Partabpura",31.052119,75.71438400000001],["PRTP","PARTAPUR",28.925112000000002,77.648699],["PTRD","PATAUDI ROAD",28.350738,76.755565],["PTNR","PATEL NAGAR",28.660009076599998,77.15626035310001],["PHX","PATHAKPUR",28.369685,78.580494],["PTK","PATHANKOT",32.271804,75.644427],["PEH","Pathardih Junction",23.67552,86.43456],["PTKD","Patharkandi",24.60451,92.31911],["PKB","Patharkhola S",25.77893,93.10298],["PRI","PATHRI",29.851996,78.076506],["PTA","Patiala",30.344248999999998,76.4041],["PTE","Patiala Cantt.",30.341138,76.379064],["PTYR","Patiyara",26.627948,80.476502],["PT","PATLI",28.399583000000003,76.85347200000001],["PNBE","Patna Jn",25.6023,85.1376],["PTRJ","PATTI RAJPURA HALT",32.068766000000004,76.53987000000001],["PQE","Pawapuri Road",25.15921,85.51171],["PHWR","Pehowa Road",29.88477778,76.6204606189],["PEC","Pencharthal",24.19622,92.10823],["PKGM","Phakhoagram",24.64153,92.34244],["PFM","PHAPHAMAU JN",25.524255999999998,81.866406],["PUY","Phulaguri",26.27054,92.59278],["PLP","PHULPUR",25.552533999999998,82.091535],["PUS","Phusro",23.76749,86.01025],["PKDE","PILU KHERA",29.354607,76.49388],["PDS","Pindarsi",29.9189828048,76.70440469360001],["PPU","PIPARPUR",26.137823,82.038949],["PKZ","PIPLI PAKHI KALAN",30.732663,74.732879],["PPA","Pipra",26.48978,84.98573],["PIRO","Piro",25.32136,84.42054],["PLT","Pirthala Llauda",29.628831,75.866432],["PFT","Pothahi",25.48661,85.09864],["PRG","PRAYAG",25.467939,81.867081],["PRYJ","Prayagraj Jn",25.4458,81.8274],["DDU","Pt DD Upadhyaya Jn",25.2796,83.1196],["PPN","Punpun",25.48823,85.09877],["PUQ","Puranigudam",26.36319,92.78677],["PRKE","PURUA KHERA",28.38702,78.94859100000001],["KPKI","QASIMPUR KHERI",29.182769999999998,77.28593],["QTP","Quatabpur",29.763968,76.349742],["RDV","Radha Balampur",26.083856,81.107034],["RDP","Radhikapur",25.64357,88.44815],["RBL","Rae Bareli Jn",26.2275,81.2358],["RBN","Raghubans Nagar",25.75671,87.06006],["RRS","Raghuraj Singh",26.255836,80.87966899999999],["RAHA","Raha",26.22536,92.52224],["RHU","Rahon",31.059323805951863,76.10892366617918],["RRE","Rahul Road",25.27419,85.53093],["RGJ","Raiganj",25.61913,88.1277],["MTPR","Raimehatpur",31.405746999999998,76.32431100000001],["RPHR","Raipur Hariyana Junction",29.158401,75.772834],["RWL","RAIWALA",30.032143,78.209877],["RVK","Raja Bhat Khawa",26.62014,89.52861],["RJK","RAJA KA SAHASPUR",28.626216,78.780097],["RG","RAJGHAT NARORA",28.235655,78.353587],["RGD","Rajgir",25.03307,85.4147],["RKJE","Rakhitpur",23.72574,86.49087],["RMC","Ram Chaura Road",25.609488,81.686954],["RMJK","RAM NAGAR J K",32.863528,75.14542599999999],["RCP","Ramachandrapur",25.996484000000002,81.267274],["RGB","RAMGANGA",28.298118,79.375029],["RMGJ","RAMGANJ",26.049173999999997,82.020731],["RGH","Ramgarhwa",26.87384,84.79715],["RAK","Ramkot",27.534312,80.59740799999999],["RMF","Ramna",24.23975,83.60571],["PUL","RAMPURA PHUL",30.269357000000003,75.23737999999999],["RPMN","RAMPURMANI HARA",29.8055980689,77.4598714294],["RRME","Ranchi Road",23.66599,85.5116],["RNGG","Rangaliting",26.65642,93.91829],["RXR","Rangapahar",25.85497,93.70777],["RXRX","Rangapahar Crs",25.86823,93.71518],["RGJI","Rangjuli",25.98841,90.95596],["RTG","Rangtong",26.83612,88.34239],["RTBR","Ratabari",24.57209,92.41693],["RXL","Raxaul Jn",26.98702,84.84456],["RNQ","Renukut",24.20356,83.0399],["RBK","REOTI BAHORA KHERA",28.318709,79.107047],["RIGA","Riga",26.64454,85.42571],["RKSH","RISHIKESH",30.107173,78.287498],["RNA","ROHANA KALAN",29.575725,77.68575799999999],["ROHN","ROHEDNAGAR HALT",28.7611280103,76.8140929907],["RHW","ROHIRA GHALUGHRA",30.6369312333,75.8416662744],["ROK","ROHTAK JN",28.890904,76.57955000000001],["RLS","ROMANA ALBEL SINGH",30.510636,74.850048],["RRW","Roranwala",30.444112,74.25620300000001],["RWH","Rowriah Sdg",26.72189,94.17244],["RKX","RUKHI",29.090127000000003,76.679535],["RUSD","Runnisaidpur",26.41058,85.51969],["RUP","Rupahigaon",26.41256,92.74227],["RPB","Rupasibari",24.85534,92.5295],["RPLY","Rupauli",25.87933,87.05794],["SSZ","SADDA SINGHWALA",30.0282558081,75.32479556150001],["SFDE","SAFIDON",29.39793,76.66142400000001],["SFPR","Safipur",26.744343999999998,80.35476700000001],["SFR","Safrai",27.02902,94.94288],["SGL","Sagauli Jn",26.75819,84.73934],["SDG","Sahadai Buzurg",25.66149,85.45509],["SHC","Saharsa Jn",25.87521,86.59495],["SKJ","Sahibpur Kamal Jn",25.42704,86.40013],["SWX","Saidanwala",30.917223,74.679664],["SQJ","Saila Khurd",31.292873999999998,76.07770599999999],["SJM","Sajuma",29.726968,76.296444],["SKF","SAKHOTI TANDA",29.192626,77.71804900000001],["SCA","Salchapra",24.82728,92.67194],["SAF","SALKHAPUR",25.655084,82.680471],["SLR","Salogra",30.934311,77.130516],["SLON","Salona",26.50391,92.99004],["SMGR","Samaguri",26.41626,92.84983],["SMF","SAMAR GOPALPUR",28.9608890803,76.51864460750001],["SMBX","SAMBA",32.528358000000004,75.120256],["SHTS","Sambhal Hatim Sarai",28.596912,78.568241],["SMLT","SAMLOTI",32.098872,76.360945],["SPZ","SAMPLA",28.781933000000002,76.773299],["SNX","SANEH ROAD",29.689652272500002,78.4494025903],["SGRR","SANGAR",32.80617,75.044078],["SAG","SANGRUR",30.2437913998,75.8305174701],["SFA","SANHERA HALT",28.903375,77.28233900000001],["SJV","Sanjhauli Halt",25.14389,84.19103],["SPX","Sapatgram",26.33471,90.10956],["SPK","Sapekhati",27.11042,95.16092],["SYC","SARAI CHANDI",25.5394209652,81.97958463810001],["SPGL","Sarai Gopal",25.548656,81.822277],["SDPR","SARDAR PATEL ROAD",28.595813,77.167107],["SRM","Sarna",32.252678,75.57852799999999],["SOJ","SAROJINI NAGAR",28.581210000000002,77.196287],["SRSI","Sarsi",25.86332,87.28522],["SZR","Sarupathar",26.1956,93.86202],["SASN","SAS NAGAR MOHALI",30.666125,76.739952],["SSM","Sasaram Jn",24.9528,84.0316],["SAHI","Sathi",27.01589,84.50386],["SNB","Satnaur Badesron",31.257426,76.110741],["SEQ","SEKHA",30.380452,75.643764],["SLX","Seleng Hat",26.78344,94.48276],["SRA","Semra",26.71195,84.8137],["SRMN","Semraon",25.39516,84.52704],["SCE","Senchoa Junction",26.31161,92.64248],["SWNR","SEWA NAGAR",28.579299000000002,77.22770799999999],["SMDP","SHAHABAD MOHAMADPUR",28.560927,77.071838],["SPP","Shahpur Patoree",25.63943,85.5813],["SKTN","Shakti Nagar",24.1229,82.70473],["SSB","SHAKURBASTI",28.680227328700003,77.1299115857],["SCQ","Sham Chaurasi",31.45851,75.76642],["SMQL","SHAMLI",29.444596999999998,77.316231],["SQK","Shankar",28.560827504028268,77.1402539871633],["SHK","Sheikpura",25.13209,85.85402],["SEPR","SHERPUR",28.919358,78.25287],["SML","Shimla",31.102794,77.159932],["SGS","Shoghi",31.038759000000002,77.12423700000001],["SPPR","SHUDNIPUR",25.626255,82.64049800000001],["SRTN","Sibsagar Town",26.98997,94.64352],["SWG","Sidhwan",31.095558,75.54695000000001],["STF","Sikta",27.02436,84.68054],["SXE","SILA KHERI HALT",29.389883,76.612939],["SILO","Silao",25.0786,85.43464],["SLWR","SILAWAR",29.505405,77.345001],["SCL","Silchar",24.83034,92.78679],["SHTT","Silghat Town",26.6089,92.92993],["SGUJ","Siliguri Jn",26.7232,88.41366],["SGUT","Siliguru Town",26.7073,88.42961],["SLGR","Simaluguri Jn",26.91728,94.75682],["SBV","Simri Bhakhtiyarpur",25.72086,86.59738],["SDZ","Sindhar",31.110308,75.241169],["SDBH","Sindri Block Hut",23.69294,86.44709],["SNMY","Sindri Marshalling Yard",23.66703,86.46618],["SGRL","Singrauli",24.20426,82.64274],["SRY","Sirari",25.13285,85.95259],["SRMP","Sirsi Mukhdumpr",28.633209,78.635169],["SSKA","SISARKA",28.431279,78.846279],["SVQ","Sivok",26.88014,88.46874],["SWDE","SIWAHA",29.340294,76.456292],["SWE","SIWAITH",25.577037999999998,81.86926100000001],["SKAP","Sk Para",23.97199,91.94712],["SOHL","Sohal",31.974211,75.348341],["SOL","Solan",30.907937,77.097531],["SNAP","SONA ARJUNPUR",29.7582805083,77.4525283289],["SAD","Sonada",26.96034,88.27332],["SBM","Sonbarsa Kacheri",25.79381,86.59566],["SPB","Sonekpur Halt",28.630277,78.69314200000001],["SWO","Sonwara",30.894075,77.004229],["SCPD","SUCHIPIND",31.343172,75.621561],["SOW","Suhsarai",25.27395,85.53003],["SJNP","SUJANPUR",32.31198,75.61346499999999],["SUJR","SUJRA",29.012729,77.26134099999999],["SKHK","Sukhasan Kothi",25.84139,87.1521],["SN","Sukna",26.79089,88.36349],["SQF","Sukritipur",24.91308,92.58285],["SLHP","SULAH HIMACHAL PRADESH",32.070953,76.475805],["SULH","Sulhani",30.871949,74.865129],["SLN","Sultanpur Jn",26.2615,82.0738],["SQR","SULTANPUR LODI",31.211713,75.203016],["SHZ","Summer Hill",31.107469,77.138165],["SFM","SUNAM",30.130335000000002,75.808761],["SUNM","SUNAMAI HALT",28.097372,78.22052500000001],["SOU","Supaul",26.11756,86.60302],["TQA","Takia",26.311678999999998,80.782017],["TSL","Taksal",30.845271,76.954267],["TLRA","TALARA",32.239023,75.903937],["THJ","TALHERI BUZURG",29.766916000000002,77.64430899999999],["TSS","TALLI SAIDASAHU",31.03264,74.748404],["TWB","Talwandi",30.861364000000002,74.92363399999999],["TMA","Tamuria",26.24572,86.35276],["TDO","TANDA URMAR",31.672179,75.637595],["TAPA","TAPA",30.302839,75.366053],["TPZ","TAPRI JN",29.915727999999998,77.58327200000001],["TRBE","Tarabari",26.43629,92.68337],["TVI","Taradevi",31.0758,77.139253],["TEA","Taregna",25.35523,85.03811],["TRG","Tarighat",25.57172,83.6021],["THA","Tehta",25.11307,84.98502],["TLMR","Teliamura",23.86125,91.61773],["TTLA","Tetelia",26.13591,92.00541],["TZTB","Tezpore",26.61778,92.78775],["TKC","Thakurkuchi",26.23401,91.92228],["THBN","THANA BHAWAN",29.592663211399998,77.4104337677],["TBTN","THANA BHAWAN TN",29.581129999999998,77.402047],["TNDE","Thanesar City",29.966374000000002,76.824336],["TB","Tharbitia",26.21853,86.65738],["THW","THARWAI",25.539218856799998,81.91469331479999],["TQL","Theh Qalandar",30.463401,74.086947],["TGE","Thekeraguri",26.19917,92.40386],["TIK","Tik",29.8508008993,76.52731516850001],["TKRP","Tikauli Rawatpur",26.399047,80.613163],["TIA","Tilaya",24.822,85.4011],["TBX","Tilbhum",24.46583,92.24547],["TIL","Tilrath",25.44118,86.06853],["TDH","Tindharia",26.85155,88.33285],["TII","Tingrai",27.46447,95.53514],["TSK","Tinsukia Junction",27.4864,95.35637],["TPK","Tipkai",26.29535,90.04726],["TTB","Titabar",26.60205,94.19976],["DJRZ","To Darjeeling",26.85214,88.33323],["TUN","TOHANA",29.7266,75.904581],["TRPL","TRIPAL HALT",32.00601,76.204696],["TUNG","Tung",26.9218,88.29481],["UBN","Ubarni",26.118214000000002,81.163629],["UCA","UCHANA",29.466064000000003,76.178544],["UHP","UDHAMPUR",32.92664,75.154881],["UWNR","Udwant Nagar Halt",25.49653,84.61131],["URPR","UGRASENPUR",25.568212,82.189171],["UGU","Ugu",26.804337999999998,80.299391],["UKN","Uklana",29.498980000000003,75.883133],["UMNR","Umeshnagar",25.46109,86.4312],["UHL","Una Himachal",31.478782000000002,76.27566],["UCR","Unchahar Junction",25.902315,81.30014299999999],["UCB","UNCHI BASSI",31.860857,75.643654],["VPH","Vachaspati Nagar",26.4002,86.32516],["VKNR","Valmikinagar Rd",27.19506,84.03455],["BSB","Varanasi Jn",25.3276,82.9869],["VKA","Verka Junction",31.665699,74.931669],["VPN","Vidyapatinagar",25.60197,85.80234],["VJPJ","VIJAYPUR JAMMU",32.57197,75.020996],["VRH","VIRBHADRA",30.074509,78.251864],["VVB","VIVEKA VIHAR",28.673319000000003,77.31951000000001],["VVKP","VIVEKANAND PURI HALT",28.664098,77.183702],["WDA","Wadrengdisa",25.26397,93.17753],["WDJ","Wanderjatana",30.564802,74.740729],["WRGN","WARIGAON NEWADA",25.586146,82.56831600000001],["WRS","Waris Aleganj",25.01543,85.64218],["WZJ","Wazerganj",24.81312,85.22564],["WENA","Wena",25.32662,85.53196],["WDM","Wyndhamganj",24.26411,83.40161]]};
 
     const haversineKm = (a, b) => {
       const R = 6371;
@@ -1450,7 +1560,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
     const getWizStation = which => {
       const isStart = which === 'start';
       const sel = $(isStart ? 'wizStart' : 'wizEnd');
-      const list = ZONE_STATIONS[$('wizZone')?.value || 'NR'] || [];
+      const list = ZONE_STATIONS['ALL'] || [];
       if (sel?.value === 'custom') {
         const m = ($(isStart ? 'wizStartCustom' : 'wizEndCustom')?.value || '').trim().match(WIZ_COORD_RE);
         if (!m) return null;
@@ -1468,7 +1578,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
     };
 
     const updateWizardEstimate = () => {
-      const zone = $('wizZone')?.value || 'NR';
+      const zone = 'ALL';
       syncWizCustomVisibility();
       const stA = getWizStation('start');
       const stB = getWizStation('end');
@@ -1489,12 +1599,12 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
 
       if ($('wizSummaryText')) {
         $('wizSummaryText').textContent =
-          `${zone}: ${stA[0]} (${stA[1]}) → ${stB[0]} (${stB[1]}) | Start ${startTime} | Approx ${estTrackKm.toFixed(0)} km | Normal Expected Time: ~${hrs}h ${mins}m`;
+          `${stA[0]} (${stA[1]}) → ${stB[0]} (${stB[1]}) | Start ${startTime} | Approx ${estTrackKm.toFixed(0)} km | Normal Expected Time: ~${hrs}h ${mins}m`;
       }
     };
 
     const populateWizardStations = () => {
-      const zone = $('wizZone')?.value || 'NR';
+      const zone = 'ALL';
       const list = ZONE_STATIONS[zone] || [];
       const opts = list.map((s, i) => `<option value="${i}">${s[0]} — ${s[1]}</option>`).join('') + WIZ_CUSTOM_OPT;
       if ($('wizStartSearch')) $('wizStartSearch').value = '';
@@ -1505,14 +1615,13 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
         $('wizEnd').value = String(Math.min(list.length - 1, 5));
       }
       if ($('wizStationList')) {
-        $('wizStationList').innerHTML = list.slice(0, 80).map((s, i) =>
-          `<button class="stn-chip" type="button" data-wiz-pick="${i}">${s[0]} · ${s[1]}</button>`
+        $('wizStationList').innerHTML = list.slice(0, 120).map((s, i) =>
+          `<button class="stn-chip ${s[2]>=26.5?'n':'s'}" type="button" data-wiz-pick="${i}">${s[0]} · ${s[1]}</button>`
         ).join('');
       }
       updateWizardEstimate();
     };
 
-    $('wizZone')?.addEventListener('change', populateWizardStations);
     $('wizStart')?.addEventListener('change', updateWizardEstimate);
     $('wizEnd')?.addEventListener('change', updateWizardEstimate);
     $('wizTime')?.addEventListener('change', updateWizardEstimate);
@@ -1520,7 +1629,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
 
     const filterWizSelect = (selId, q) => {
       const sel = $(selId); if (!sel) return;
-      const zone = $('wizZone')?.value || 'NR';
+      const zone = 'ALL';
       const list = ZONE_STATIONS[zone] || [];
       const term = (q || '').trim().toLowerCase();
       const prev = sel.value;
@@ -1563,7 +1672,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
     });
 
     $('applyWizardRouteBtn')?.addEventListener('click', () => {
-      const zone = $('wizZone')?.value || 'NR';
+      const zone = 'ALL';
       const stA = getWizStation('start');
       const stB = getWizStation('end');
       const startTime = $('wizTime')?.value || '06:00';
@@ -1585,7 +1694,7 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
       ];
       saveJson(STATIONS_KEY,stations);
       renderStudio();
-      notify(`${zone} route & time applied.`);
+      notify('Route & time applied.');
     });
 
 
@@ -1636,10 +1745,103 @@ h1,h2,h3,.brand,.btn,.nav-btn,.role-tab,.pill{font-family:Inter,system-ui,sans-s
     $('stationEditorForm')?.addEventListener('submit',()=>setTimeout(renderPointEditor,0));
     renderPointEditor();
 
+    // ===== Station DB: merge custom stations, sort =====
+    const CUSTOM_DB='signalx_custom_stations', MAP_KEY='signalx_map_on';
+    loadJson(CUSTOM_DB,[]).forEach(s=>ZONE_STATIONS.ALL.push(s));
+    const sortDb=()=>ZONE_STATIONS.ALL.sort((a,b)=>a[1].localeCompare(b[1]));sortDb();
+    $('addDbStation')?.addEventListener('click',()=>{
+      const name=(prompt('Station name:')||'').trim();if(!name)return;
+      const m=(prompt('Lat,Lng (e.g. 25.327,82.986):')||'').trim().match(WIZ_COORD_RE);if(!m){notify('Lat,Lng format galat hai.');return;}
+      const e=[name.replace(/\W/g,'').slice(0,4).toUpperCase(),name,Number(m[1]),Number(m[2])];
+      const c=loadJson(CUSTOM_DB,[]);c.push(e);saveJson(CUSTOM_DB,c);ZONE_STATIONS.ALL.push(e);sortDb();populateWizardStations();notify('Station database mein add ho gaya.');
+    });
+    // ===== Map ON/OFF =====
+    const setMap=on=>{const m=$('studioMap');if(!m)return;m.classList.toggle('map-off',!on);$('toggleMapBtn').textContent=on?'Map: ON':'Map: OFF';try{localStorage.setItem(MAP_KEY,on?'1':'0')}catch{}if(studioTiles&&studioMap){if(on)studioTiles.addTo(studioMap);else studioTiles.remove();}};
+    $('toggleMapBtn')?.addEventListener('click',()=>setMap($('studioMap').classList.contains('map-off')));
+    $('pickRoutePoint')?.addEventListener('click',()=>{if($('studioMap').classList.contains('map-off'))setMap(true);});
+    if(localStorage.getItem(MAP_KEY)==='0'){$('studioMap').classList.add('map-off');$('toggleMapBtn').textContent='Map: OFF';}
+    // ===== Railway animation (rail strip + train moving on map points) =====
+    let railProg=0,railPlay=false,railLast=0,trainMk=null,railPts=[];
+    const geoPath=()=>{const a=getPoints().filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng));let d=0;return a.map((p,i)=>{if(i)d+=haversineKm([a[i-1].lat,a[i-1].lng],[p.lat,p.lng]);return{p,d};});};
+    const geoAt=(g,f)=>{if(g.length<2)return null;const T=g[g.length-1].d||1,x=f*T;let i=1;while(i<g.length-1&&g[i].d<x)i++;const A=g[i-1],B=g[i],s=Math.min(1,Math.max(0,(x-A.d)/((B.d-A.d)||1)));return[A.p.lat+(B.p.lat-A.p.lat)*s,A.p.lng+(B.p.lng-A.p.lng)*s];};
+    function renderRail(){
+      if(!$('rsStns'))return;railPts=getPoints();const mx=Math.max(1,...railPts.map(p=>Number(p.km)||0)),step=Math.ceil(railPts.length/7)||1;
+      $('rsStns').innerHTML=railPts.map((p,i)=>(i%step===0||i===railPts.length-1)?`<span class="rs-stn ${p.lat>=26.5?'n':'s'}" style="left:${4+(Number(p.km)||0)/mx*86}%">${String(p.name).split(' — ')[0]}</span>`:'').join('');
+      $('rsSigs').innerHTML=[.2,.4,.6,.8].map(()=>'<div class="rs-sig"><i></i><i></i><i></i></div>').join('');
+      updateRail();
+    }
+    function updateRail(){
+      const f=railProg;$('rsTrain').style.left=(4+f*86)+'%';$('rsInfo').textContent=Math.round(f*100)+'%';
+      [.2,.4,.6,.8].forEach((p,i)=>{const el=$('rsSigs').children[i];if(!el)return;const b=f-p;el.style.left=(4+p*86)+'%';el.dataset.a=b>=0&&b<.08?'R':b>=.08&&b<.16?'Y':b>=.16&&b<.24?'YY':'G';});
+      const ll=geoAt(geoPath(),f);
+      if(ll&&studioMap){if(!trainMk)trainMk=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="tr-pin">🚆</div>',iconSize:[22,22]}),interactive:false,zIndexOffset:1000}).addTo(studioMap);else trainMk.setLatLng(ll);}
+    }
+    const railMove=on=>$('railSim')?.querySelector('.rs-stage')?.classList.toggle('moving',on);
+    function railFrame(ts){if(!railPlay)return;railProg=Math.min(1,railProg+(ts-railLast)/1000/40);railLast=ts;updateRail();if(railProg>=1){railPlay=false;railMove(false);}else requestAnimationFrame(railFrame);}
+    $('playSimBtn')?.addEventListener('click',()=>{if(railPlay)return;if(railProg>=1)railProg=0;initStudioMap();railPlay=true;railLast=performance.now();railMove(true);requestAnimationFrame(railFrame);});
+    $('pauseSimBtn')?.addEventListener('click',()=>{railPlay=false;railMove(false);});
+    $('resetSimBtn')?.addEventListener('click',()=>{railPlay=false;railProg=0;railMove(false);updateRail();});
+    const _rpe=renderPointEditor;renderPointEditor=function(){_rpe();renderRail();trainMk=null;updateRail();};
+
+    let trackGrp=null,mapSigs=[];
+    const SIGF=[.2,.4,.6,.8], aspOf=(p,f)=>{const b=f-p;return b>=0&&b<.08?'R':b>=.08&&b<.16?'Y':b>=.16&&b<.24?'YY':'G';};
+    const sigIcon=a=>L.divIcon({className:'',html:`<div class="rs-sig m-sig" data-a="${a}"><i></i><i></i><i></i></div>`,iconSize:[14,34],iconAnchor:[7,34]});
+    const offPath=(g,s)=>g.map((o,i)=>{const a=g[Math.max(0,i-1)].p,b=g[Math.min(g.length-1,i+1)].p,c=Math.cos(o.p.lat*Math.PI/180),dx=(b.lng-a.lng)*c,dy=b.lat-a.lat,l=Math.hypot(dx,dy)||1;return{d:o.d,p:{lat:o.p.lat+s*dx/l*.003,lng:o.p.lng-s*dy/l*.003/c}};});
+    function renderMapTrack(){
+      if(!studioMap)return;if(trackGrp)studioMap.removeLayer(trackGrp);trackGrp=L.layerGroup().addTo(studioMap);mapSigs=[];
+      const g=geoPath();if(g.length<2)return;
+      const up=offPath(g,1),dn=offPath(g,-1),ll=x=>x.map(o=>[o.p.lat,o.p.lng]);
+      L.polyline(ll(up),{color:'#22c55e',weight:4,opacity:.95}).addTo(trackGrp);
+      L.polyline(ll(dn),{color:'#ef4444',weight:4,opacity:.95}).addTo(trackGrp);
+      L.polyline(ll(up),{color:'#fff',weight:1,dashArray:'2 10',opacity:.7}).addTo(trackGrp);
+      L.polyline(ll(dn),{color:'#fff',weight:1,dashArray:'2 10',opacity:.7}).addTo(trackGrp);
+      g.forEach((o,i)=>{const maj=i===0||i===g.length-1||o.p.loop==='Loop';
+        L.marker([o.p.lat,o.p.lng],{icon:L.divIcon({className:'',html:`<div class="m-stn ${maj?'maj':''}">🏢<em>${String(o.p.name).split(' — ')[0]}</em></div>`,iconSize:[10,10],iconAnchor:[5,5]}),interactive:false}).addTo(trackGrp);});
+      SIGF.forEach(f=>{const u=geoAt(up,f),d=geoAt(dn,1-f);
+        if(u)mapSigs.push({f,a:'G',m:L.marker(u,{icon:sigIcon('G'),interactive:false}).addTo(trackGrp)});
+        if(d)L.marker(d,{icon:sigIcon('G'),interactive:false}).addTo(trackGrp);});
+    }
+    const _ur=updateRail;updateRail=function(){_ur();mapSigs.forEach(s=>{const a=aspOf(s.f,railProg);if(a!==s.a){s.a=a;s.m.setIcon(sigIcon(a));}});};
+    const _rr=renderRail;renderRail=function(){_rr();renderMapTrack();trainMk&&studioMap&&(studioMap.removeLayer(trainMk),trainMk=null);updateRail();};
+    renderRail();
+
+    // ===== Map lock =====
+    const LOCK_KEY='signalx_map_lock';
+    function applyMapLock(){
+      const on=localStorage.getItem(LOCK_KEY)==='1',m=$('studioMap');if(!m)return;
+      m.classList.toggle('map-locked',on);$('lockMapBtn').textContent=on?'🔒 Lock: ON':'🔓 Lock: OFF';
+      if(on)pickingPoint=false;if($('pickRoutePoint'))$('pickRoutePoint').disabled=on;
+      if(studioMap)['dragging','touchZoom','doubleClickZoom','scrollWheelZoom','boxZoom','keyboard'].forEach(h=>studioMap[h]&&studioMap[h][on?'disable':'enable']());
+    }
+    $('lockMapBtn')?.addEventListener('click',()=>{try{localStorage.setItem(LOCK_KEY,localStorage.getItem(LOCK_KEY)==='1'?'0':'1')}catch{}applyMapLock();notify(localStorage.getItem(LOCK_KEY)==='1'?'Map locked.':'Map unlocked.');});
+    applyMapLock();
+
+    // ===== Drag-rail zoom / full stretch =====
+    function dragZoom(center,factor){
+      const range=(dragView.hi-dragView.lo)*factor;
+      if(range>=dragView.max){dragView.a=0;dragView.b=null;}
+      else{const r=Math.max(5,range);let a=center-r/2;a=Math.max(0,Math.min(dragView.max-r,a));dragView.a=a;dragView.b=a+r;}
+      renderStudio();
+    }
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('[data-dz]');if(!b)return;const k=b.dataset.dz,mid=(dragView.lo+dragView.hi)/2,rg=dragView.hi-dragView.lo;
+      if(k==='fit'){dragView.a=0;dragView.b=null;renderStudio();}
+      else if(k==='in')dragZoom(mid,.5);else if(k==='out')dragZoom(mid,2);
+      else if(k==='L'||k==='R'){const s=(k==='L'?-1:1)*rg*.25;let a=Math.max(0,Math.min(dragView.max-rg,dragView.lo+s));dragView.a=a;dragView.b=a+rg;renderStudio();}
+      else if(k==='focus'){const ks=loadJson(TRAINS_KEY,DEFAULT_TRAINS).map(x=>trainKmAtOffset(x,simOffsetMin));if(!ks.length)return;const a=Math.max(0,Math.min(...ks)-4),z=Math.max(...ks)+4;dragView.a=a;dragView.b=Math.max(a+8,z);renderStudio();}
+    });
+    document.addEventListener('wheel',e=>{
+      const r=e.target.closest&&e.target.closest('#dragRail');if(!r||!(e.ctrlKey||e.metaKey))return;e.preventDefault();
+      const rc=r.getBoundingClientRect(),f=Math.max(0,Math.min(1,((e.clientX-rc.left)/rc.width*100-3)/94));
+      dragZoom(dragView.lo+f*(dragView.hi-dragView.lo),e.deltaY<0?.7:1.4);
+    },{passive:false});
+    $('fitRouteBtn')?.addEventListener('click',()=>{const g=geoPath();if(!studioMap||g.length<2){notify('Route mein kam se kam 2 points (lat/lng) chahiye.');return;}studioMap.fitBounds(g.map(o=>[o.p.lat,o.p.lng]),{padding:[30,30]});});
+    $('guestBtn')?.addEventListener('click',()=>enterSession({role:'creator',guest:true,id:'',email:'',name:'Guest'}));
+
     populateWizardStations();
     try {
       const saved = loadJson(SESSION_KEY, null);
-      if (saved?.google) enterSession(saved);
+      if (saved?.google || saved?.guest) enterSession(saved);
     } catch {}
   </script>
 </body>
