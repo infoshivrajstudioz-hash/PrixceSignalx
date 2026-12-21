@@ -382,6 +382,50 @@ input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
 .drag-train.dn .dt-lbl{bottom:auto;top:15px}
 .tr-pin{font-size:20px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 </style>
+
+<style id="signalx-scenario-studio-refresh">
+/* ===== SignalX Scenario Studio refresh ===== */
+.scenario-hero{position:relative;isolation:isolate;min-height:410px;margin:0 0 18px;border-radius:26px;overflow:hidden;background:#101923 url('./assets/vyasnagar-hero.webp') center 52%/cover no-repeat;display:flex;align-items:center;padding:clamp(18px,3vw,38px)}
+.scenario-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,12,20,.78),rgba(5,12,20,.43) 48%,rgba(5,12,20,.10)),linear-gradient(0deg,rgba(5,12,20,.22),transparent 55%)}
+.scenario-hero .wizard-box{width:min(590px,100%);margin:0;background:rgba(12,19,28,.55);color:#fff;border:1px solid rgba(255,255,255,.32);box-shadow:0 22px 60px rgba(0,0,0,.28);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.scenario-hero .wizard-box .eyebrow,.scenario-hero .wizard-box label,.scenario-hero .wizard-box .wizard-est{color:#fff}
+.scenario-hero .wizard-box input,.scenario-hero .wizard-box select{background:rgba(255,255,255,.94);color:#18202a;border-color:rgba(255,255,255,.45)}
+.scenario-hero .wizard-box .wizard-est{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+.scenario-hero .wizard-box .station-picker-list{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22)}
+.scenario-hero .wizard-box .stn-chip{background:rgba(255,255,255,.88);color:#20231e}
+.scenario-hero .hero-copy{position:absolute;right:28px;bottom:24px;color:#fff;text-align:right;text-shadow:0 2px 12px #000;max-width:34%}
+.scenario-hero .hero-copy strong{display:block;font-size:clamp(18px,2vw,28px);letter-spacing:.08em}
+.scenario-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.scenario-step{display:flex;align-items:center;gap:12px;text-align:left;padding:15px;border-radius:17px;border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,border-color .2s}
+.scenario-step:hover{transform:translateY(-3px);border-color:var(--accent-dark)}
+.scenario-step .step-no{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:12px;background:var(--accent);color:#20231e;font-weight:900}
+.scenario-step b{display:block;font-size:13px}.scenario-step small{display:block;color:var(--muted);margin-top:3px}
+.station-import{padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:0 0 14px}
+.station-import textarea{min-height:92px}.station-import-result{font-size:12px;line-height:1.6;margin-top:8px;color:var(--muted);white-space:pre-wrap}
+.signalx-help{display:none;position:fixed;right:20px;bottom:20px;z-index:1000;border:0;border-radius:999px;padding:12px 17px;background:#b9ff48;color:#20231e;font-weight:900;box-shadow:0 12px 34px #0003;cursor:pointer}
+.signalx-tour-shade{position:fixed;inset:0;background:rgba(4,8,14,.68);z-index:1001;display:none}
+.signalx-tour-card{position:fixed;z-index:1003;display:none;width:min(390px,calc(100vw - 28px));padding:18px;border-radius:18px;background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:0 22px 70px #0006}
+.signalx-tour-card h3{margin:0 0 8px;font-size:18px}.signalx-tour-card p{line-height:1.6;color:var(--muted);margin:0 0 14px}.signalx-tour-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.signalx-tour-target{position:relative!important;z-index:1002!important;outline:3px solid #b9ff48!important;outline-offset:5px!important;border-radius:12px;box-shadow:0 0 0 7px rgba(185,255,72,.16)!important}
+@media(max-width:760px){.scenario-hero{min-height:0;padding:14px;background-position:58% center}.scenario-hero:before{background:rgba(5,12,20,.55)}.scenario-hero .hero-copy{position:static;text-align:left;max-width:none;margin:12px 4px 0}.scenario-hero{display:block}.scenario-steps{grid-template-columns:1fr}.scenario-hero .wizard-steps{grid-template-columns:1fr}.scenario-hero .wizard-box{padding:13px}}
+@media(prefers-reduced-motion:reduce){.scenario-step{transition:none}}
+
+
+/* Responsive refinements for the hero layout */
+@media (min-width:761px) and (max-width:1050px){
+  .scenario-hero{min-height:390px;padding:22px}
+  .scenario-hero .wizard-box{width:min(560px,72%)}
+  .scenario-hero .hero-copy{right:20px;bottom:18px;max-width:26%;font-size:12px}
+}
+@media(max-width:760px){
+  .scenario-hero{background-position:60% center;}
+  .scenario-hero .wizard-box{width:100%;}
+  .scenario-hero .hero-copy{display:block;position:relative;z-index:1;right:auto;bottom:auto;color:#fff;text-align:left;max-width:100%;margin:12px 4px 2px;}
+  .scenario-steps{grid-template-columns:1fr;}
+  .scenario-step{min-height:66px;}
+}
+
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -465,7 +509,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
           </div>
 
           <div class="creator-panel" id="creator-tab-studio">
-            <div class="wizard-box" id="guidedWizard">
+            <section class="scenario-hero" id="scenarioHero">
+              <div class="wizard-box" id="guidedWizard">
               <div class="eyebrow">STEP-BY-STEP SCENARIO BUILDER (STATION → STATION → TIME → DURATION)</div>
               <div class="wizard-steps">
                 <div>
@@ -494,6 +539,25 @@ input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
                 <button class="btn primary sm" type="button" id="applyWizardRouteBtn">Apply Route &amp; Time ↗</button>
               </div>
             </div>
+              <div class="hero-copy"><strong>PRIXCE SIGNALX</strong><span>Build railway scenarios your way</span></div>
+            </section>
+
+            <nav class="scenario-steps" aria-label="Scenario building steps">
+              <button class="scenario-step" type="button" data-scroll-target="guidedWizard"><span class="step-no">01</span><span><b>Build Your Scenario Route</b><small>Choose start, end and stations</small></span></button>
+              <button class="scenario-step" type="button" data-scroll-target="timetablePanel"><span class="step-no">02</span><span><b>Train Timetable</b><small>Set train details and timings</small></span></button>
+              <button class="scenario-step" type="button" data-scroll-target="trainEditorForm"><span class="step-no">03</span><span><b>Train Spawner</b><small>Configure train spawn position</small></span></button>
+            </nav>
+
+            <section class="station-import" id="stationImportPanel">
+              <div class="eyebrow">IMPORT YOUR STATION LIST</div>
+              <p class="hint">Paste station codes or names, one per line. Exact database matches can be loaded into the route editor; unmatched entries are not guessed. The map connection is a coordinate-based route sketch, not verified track geometry.</p>
+              <textarea id="stationListPaste" placeholder="BSB
+Kashi
+Vyasnagar
+DDU"></textarea>
+              <div class="creator-bar" style="margin:8px 0 0"><button class="btn primary" type="button" id="matchStationListBtn">Match with station database</button><button class="btn" type="button" id="clearStationListBtn">Clear</button></div>
+              <div class="station-import-result" id="stationImportResult" aria-live="polite"></div>
+            </section>
 
             <div class="studio-toolbar">
               <button class="btn primary" type="button" id="playSimBtn">▶ Play</button>
@@ -537,7 +601,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
                   <button class="btn primary full-btn" type="submit">Add / Update Train</button>
                 </form>
 
-                <div class="panel" style="margin-bottom:12px;overflow-x:auto">
+                <div class="panel" id="timetablePanel" style="margin-bottom:12px;overflow-x:auto">
                   <div class="eyebrow">TIMETABLE &amp; CROSSING / OVERTAKE PREVIEW</div>
                   <table class="data-table">
                     <thead><tr><th>Train</th><th>Type</th><th>Dir</th><th>KM</th><th>Speed</th><th>Lookback -10m</th><th>Status</th><th>Action</th></tr></thead>
@@ -1896,6 +1960,60 @@ input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
       const saved = loadJson(SESSION_KEY, null);
       if (saved?.google || saved?.guest) enterSession(saved);
     } catch {}
-  </script>
+  
+
+    // ===== SignalX Guide + station-list matcher (integrated into the existing page) =====
+    (() => {
+      const tourSteps = [
+        {target:'scenarioHero',title:'Welcome to Scenario Studio',text:'Yahin se aap apna railway scenario route shuru karte hain. Start aur destination station select karein.'},
+        {target:'stationImportPanel',title:'Import your station list',text:'Apni station list paste karein. SignalX existing station database se exact code/name match dikhayega; unknown station ko guess nahi karega.'},
+        {target:'timetablePanel',title:'Train Timetable',text:'Train details aur timetable rows yahan manage karein. Train ki speed, direction aur route position set karein.'},
+        {target:'trainEditorForm',title:'Train Spawner',text:'Train number, name, direction, start KM, target KM aur speed set karke train add ya update karein.'},
+        {target:'studioMap',title:'Interactive Railway Map',text:'Route aur station points map par dekhein. Existing map controls se focus, lock aur route editing karein.'},
+        {target:'routePointEditor',title:'Stations and route points',text:'Route points add, remove ya reorder karein. Map picking se naya point select kar sakte hain.'},
+        {target:'trackSketchLine',title:'Tracks, loops and signals',text:'Track sketch, loop indicators aur signal sections ko yahan inspect karein.'},
+        {target:'dragRail',title:'Manual train movement',text:'Train markers ko drag karke position adjust karein aur crossing/overtake scenario explore karein.'},
+        {target:'exportJsonBtn',title:'Save and export',text:'Existing JSON export/import controls se scenario data ka backup rakhein. Tour complete!'}
+      ];
+      let stepIndex=0, activeTarget=null;
+      const card=document.getElementById('signalXTourCard'),shade=document.getElementById('signalXTourShade');
+      const clearHighlight=()=>{if(activeTarget)activeTarget.classList.remove('signalx-tour-target');activeTarget=null;};
+      function closeTour(done=false){clearHighlight();card.style.display='none';shade.style.display='none';if(done)localStorage.setItem('signalx_guide_completed','1');}
+      function showStep(i){stepIndex=Math.max(0,Math.min(tourSteps.length-1,i));const s=tourSteps[stepIndex];clearHighlight();activeTarget=document.getElementById(s.target);if(activeTarget){activeTarget.classList.add('signalx-tour-target');activeTarget.scrollIntoView({behavior:'smooth',block:'center'});}document.getElementById('signalXTourTitle').textContent=s.title;document.getElementById('signalXTourText').textContent=s.text;document.getElementById('signalXTourBack').disabled=stepIndex===0;document.getElementById('signalXTourNext').textContent=stepIndex===tourSteps.length-1?'Finish':'Next';card.style.display='block';shade.style.display='block';card.style.left='50%';card.style.top='50%';card.style.transform='translate(-50%,-50%)';}
+      function startTour(){showStep(0);}
+      document.getElementById('signalXHelpBtn')?.addEventListener('click',startTour);
+      document.getElementById('signalXTourBack')?.addEventListener('click',()=>showStep(stepIndex-1));
+      document.getElementById('signalXTourNext')?.addEventListener('click',()=>stepIndex===tourSteps.length-1?closeTour(true):showStep(stepIndex+1));
+      document.getElementById('signalXTourSkip')?.addEventListener('click',()=>closeTour(true));
+      shade?.addEventListener('click',()=>closeTour(false));
+      document.addEventListener('keydown',e=>{if(card.style.display!=='block')return;if(e.key==='Escape')closeTour(false);if(e.key==='ArrowRight')stepIndex===tourSteps.length-1?closeTour(true):showStep(stepIndex+1);if(e.key==='ArrowLeft')showStep(stepIndex-1);});
+      document.querySelectorAll('[data-scroll-target]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.scrollTarget)?.scrollIntoView({behavior:'smooth',block:'start'})));
+      const helpBtn=document.getElementById('signalXHelpBtn');
+      const observer=new MutationObserver(()=>{const creator=document.getElementById('creatorHomeBlock');const visible=creator&&!creator.hidden;helpBtn.style.display=visible?'block':'none';if(visible&&!localStorage.getItem('signalx_guide_completed')&&!window.__signalxGuideStarted){window.__signalxGuideStarted=true;setTimeout(startTour,900);}});
+      const creator=document.getElementById('creatorHomeBlock');if(creator){observer.observe(creator,{attributes:true,attributeFilter:['hidden']});if(!creator.hidden&&!localStorage.getItem('signalx_guide_completed'))setTimeout(()=>{window.__signalxGuideStarted=true;startTour();},900);}if(creator?.hidden)helpBtn.style.display='none';
+      const paste=document.getElementById('stationListPaste'),result=document.getElementById('stationImportResult');
+      document.getElementById('matchStationListBtn')?.addEventListener('click',()=>{
+        const raw=(paste?.value||'').split(/\r?\n|,|\t/).map(x=>x.trim()).filter(Boolean);if(!raw.length){result.textContent='Pehle station codes ya names paste karein.';return;}
+        const db=(typeof ZONE_STATIONS!=='undefined'&&ZONE_STATIONS.ALL)||[];const lookup=new Map();db.forEach(s=>{lookup.set(String(s[0]).trim().toUpperCase(),s);lookup.set(String(s[1]).trim().toUpperCase(),s);});
+        const matched=[],unknown=[];raw.forEach(v=>{const key=v.toUpperCase().replace(/\s+/g,' ');const hit=lookup.get(key);if(hit){if(!matched.some(x=>x[0]===hit[0]))matched.push(hit);}else unknown.push(v);});
+        result.textContent=`Matched ${matched.length} of ${raw.length} entries.\n`+matched.map(s=>`✓ ${s[0]} — ${s[1]} (${Number(s[2]).toFixed(5)}, ${Number(s[3]).toFixed(5)})`).join('\n')+(unknown.length?'\n\nNot found — please verify manually:\n'+unknown.map(x=>'• '+x).join('\n'):'');
+        if(matched.length){const names=matched.map(s=>`${s[0]} · ${s[1]}`).join(' → ');result.textContent+='\n\nMatched route order:\n'+names;}
+        if(matched.length>=2){let km=0;const route=matched.map((s,i)=>{if(i){const a=matched[i-1],b=s;const rad=x=>x*Math.PI/180;const dLat=rad(b[2]-a[2]),dLng=rad(b[3]-a[3]);const h=Math.sin(dLat/2)**2+Math.cos(rad(a[2]))*Math.cos(rad(b[2]))*Math.sin(dLng/2)**2;km+=6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));}return{name:`${s[0]} — ${s[1]}`,km:Number(km.toFixed(2)),loop:'Main',lat:Number(s[2]),lng:Number(s[3])};});
+          saveJson(STATIONS_KEY,route);renderStudio();if(typeof renderPointEditor==='function')renderPointEditor();
+          result.textContent+='\n\nMatched stations loaded into the route editor and map sketch. Review the route before using it: straight coordinate connections do not confirm the real railway track alignment.';
+        }
+      });
+      document.getElementById('clearStationListBtn')?.addEventListener('click',()=>{paste.value='';result.textContent='';});
+    })();
+
+</script>
+
+  <button class="signalx-help" id="signalXHelpBtn" type="button" aria-label="Open SignalX Guide">✦ SignalX Guide</button>
+  <div class="signalx-tour-shade" id="signalXTourShade"></div>
+  <section class="signalx-tour-card" id="signalXTourCard" role="dialog" aria-modal="true" aria-labelledby="signalXTourTitle">
+    <div class="eyebrow">SIGNALX GUIDE · WEBSITE TOUR</div><h3 id="signalXTourTitle">Welcome to Scenario Studio</h3><p id="signalXTourText"></p>
+    <div class="signalx-tour-actions"><button class="btn" id="signalXTourBack" type="button">Back</button><button class="btn" id="signalXTourSkip" type="button">Skip Tour</button><button class="btn primary" id="signalXTourNext" type="button">Next</button></div>
+  </section>
+
 </body>
 </html>
