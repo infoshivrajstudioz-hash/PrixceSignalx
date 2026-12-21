@@ -426,6 +426,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
 }
 
 </style>
+
+<style id="signalx-wizard-glass-correction">
+/* Scenario wizard: subtle 5% glass blur, never an opaque card */
+.scenario-hero{background-image:linear-gradient(90deg,rgba(4,10,18,.22),rgba(4,10,18,.06)),url('./assets/vyasnagar-hero.webp')!important;background-position:center 52%!important;background-size:cover!important;background-repeat:no-repeat!important;}
+.scenario-hero:before{background:linear-gradient(90deg,rgba(4,10,18,.18),rgba(4,10,18,.04) 58%,rgba(4,10,18,.02))!important;}
+.scenario-hero .wizard-box{background:rgba(12,19,28,.05)!important;color:#fff!important;border:1px solid rgba(255,255,255,.34)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;box-shadow:0 14px 38px rgba(0,0,0,.16)!important;}
+.scenario-hero .wizard-box .eyebrow,.scenario-hero .wizard-box label,.scenario-hero .wizard-box .wizard-est,.scenario-hero .wizard-box #wizSummaryText{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55);}
+.scenario-hero .wizard-box input,.scenario-hero .wizard-box select{background:rgba(255,255,255,.92)!important;color:#18202a!important;border:1px solid rgba(255,255,255,.55)!important;}
+.scenario-hero .wizard-box .station-picker-list{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;}
+.scenario-hero .wizard-box .stn-chip{background:rgba(255,255,255,.86)!important;color:#20231e!important;}
+.scenario-hero .wizard-box .wizard-est{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.22)!important;}
+@media(max-width:760px){.scenario-hero{background-position:58% center!important}.scenario-hero .wizard-box{background:rgba(12,19,28,.12)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}}
+</style>
+
 </head>
 <body>
   <header class="topbar">
